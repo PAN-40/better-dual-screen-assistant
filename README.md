@@ -2,123 +2,108 @@
   <img src="docs/assets/showcase.png" alt="Better Dual Screen Assistant Showcase" />
 </p>
 
-# Better Dual Screen Assistant
+# Better Dual Screen Assistant（简体中文分支）
 
-[English](README.md) | [繁體中文 (台灣)](README.zh-TW.md)
+[上游项目](https://github.com/stormpanda/better-dual-screen-assistant) 的个人分支，由 [panyicheng40](https://github.com/panyicheng40) 维护。
 
-**Better Dual Screen Assistant** (`com.stormpanda.betterdualscreenassistant`) is a user-installable drop-in replacement and feature-packed upgrade for the built-in system `DualScreenAssistant` (`com.odin.dualscreen.assistant` / `com.retroidpocket.dualscreen.assistant`) on the **AYN Thor** (`kalama` / Snapdragon 8 Gen 2, Android 13) and **Retroid Pocket Duo** (`sun` / `CQ7790S`, Android 16) dual-screen handhelds.
+**Better Dual Screen Assistant**（`com.stormpanda.betterdualscreenassistant`）是一款用户可自行安装的增强版双屏助手，用于取代 **AYN Thor** 与 **Retroid Pocket Duo** 内置的系统 `DualScreenAssistant`（`com.odin.dualscreen.assistant` / `com.retroidpocket.dualscreen.assistant`）。它保留原厂助手的视觉与交互，同时提供可切换的界面风格、快捷开关面板、硬件监控、录屏截图、游戏 FPS 统计、上屏设置应用、主题注入以及带自动卸载恢复的特权辅助服务。
 
-It preserves 1:1 visual and functional parity with each device's stock assistant while adding interchangeable **AYN Smooth** & **Retroid Pixel** UI looks across all themes, a gamepad-first **Top-Screen Companion Settings App**, **customizable & reorderable Quick Setting tiles**, **Multi-Language Support** (English, Traditional Chinese, Russian, and Korean), **Hardware-Accelerated Dual-Screen & Internal Audio Recording**, an **Accurate Per-Task Game FPS Counter**, **Screen Task Swapping**, **Stick LED Brightness control**, **Megingiard Theme Palettes & Live Sync**, **Android 13–16 Monet OS Theme Injection**, **In-App Update Checks & Obtainium Integration**, a **Zero-SDK Third-Party Plugin API**, and a **sub-millisecond `UID 0` Binder Helper Daemon** with Direct Boot support, persistent service supervision, and automatic uninstall recovery.
+## 本分支相对上游的改动
 
-<p>
-  <a href="https://apps.obtainium.imranr.dev/redirect?r=obtainium://add/https://github.com/stormpanda/better-dual-screen-assistant">
-    <img src="https://raw.githubusercontent.com/ImranR98/Obtainium/main/assets/graphics/badge_obtainium.png" alt="Get it on Obtainium" height="54" />
-  </a>
-</p>
+- **简体中文本地化**：新增完整的 `values-zh-rCN/strings.xml`，应用内语言支持「跟随系统 / English / 简体中文」；移除韩语、俄语、繁体中文语言资源。
+- **下屏浮层底部栏调整**：移除「编辑」按钮；**长按「设置」**即可打开上屏设置应用并保持下屏浮层显示；「任务」按钮仍可通过设置开关控制显示。
+- **最近任务不隐藏浮层**：在下屏打开最近任务（Tasks）时，助手浮层保持可见，不再自动隐藏。
+- **语言配置修复**：`AppLanguage` 枚举与 `locales_config.xml` 同步为 `en`、`zh-CN`，应用内语言切换和系统应用语言设置保持一致。
 
----
+其余功能与上游保持一致。
 
-## Supported Devices
+## 支持的设备
 
-| Device | SoC & Firmware | Top Display | Bottom Display | Stock Package Replaced | Default UI Look |
+| 设备 | 平台 / Android | 上屏 | 下屏 | 替换的内置应用 | 默认界面风格 |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| **[AYN Thor](docs/devices/AYN_THOR.md)** | Snapdragon 8 Gen 2 (`kalama`), Android 13 (`SDK 33`) | `displayId = 0` (`1920 × 1080`, `16:9` 120 Hz AMOLED) | `displayId = 4` (`1240 × 1080`, 120 Hz AMOLED, OLED layer blanking) | `com.odin.dualscreen.assistant` (physical **AYN** key) | **AYN Smooth** |
-| **[Retroid Pocket Duo](docs/devices/RETROID_POCKET_DUO.md)** | Moorechip `CQ7790S` (`sun` / Adreno 722), Android 16 (`SDK 36`) | `displayId = 0` (`1920 × 1080`, `16:9` 120 Hz) | `displayId = 2` (`1280 × 960`, `4:3` 120 Hz, `bl_power` backlight blanking) | `com.retroidpocket.dualscreen.assistant` (physical **Dual Screen** key) | **Retroid Pixel** |
+| **AYN Thor** | Snapdragon 8 Gen 2（`kalama`），Android 13（SDK 33） | `displayId = 0`，1920×1080 | `displayId = 4`，1240×1080，OLED 熄屏 | `com.odin.dualscreen.assistant` | AYN Smooth |
+| **Retroid Pocket Duo** | `CQ7790S`（`sun`），Android 16（SDK 36） | `displayId = 0`，1920×1080 | `displayId = 2`，1280×960，`bl_power` 背光熄屏 | `com.retroidpocket.dualscreen.assistant` | Retroid Pixel |
 
-- **Cross-Device UI Looks**: Both **AYN Smooth** and **Retroid Pixel** (with 50+ custom pixel-art vector icons, chamfered pixel geometry, bundled pixel fonts with Cyrillic glyph coverage, and an optional **Improve Retroid Readability** boost) are available on **both** handhelds across every theme.
-- **Automatic Hardware Adaptation**: `DeviceProfile` automatically adapts display IDs, SurfaceFlinger physical ports, kernel `panel{0,1}-backlight/bl_power` vs. OLED blanking, `IOverviewProxy` / `ILauncherProxy` bottom-screen Recents, vendor key-mapper IPC (`com.odin.mapping` / `com.rp.mapping`), controller style labels (*Odin* vs. *Retro*), and device-specific capabilities (such as joystick RGB *LED Lights* and *Home Lock* on AYN Thor).
+- 两种界面风格（**AYN Smooth** / **Retroid Pixel**）在两类设备上均可任意切换；`DeviceProfile` 会自动适配显示 ID、熄屏方式、厂商按键映射、风扇与 `IOverviewProxy` / `ILauncherProxy` 等接口。
+- 需要 Android 13 及以上（`minSdk 33`）。
 
----
+## 主要功能
 
-## Documentation Index
+### 下屏助手浮层
 
-Full functional and technical documentation is available in [`docs/`](docs/):
+- **模式页**：双屏 / 仅上屏 / 仅下屏切换，互换上下屏任务，双屏联动或分屏的亮度与音量滑杆（AYN Thor 另含摇杆 LED 亮度）。
+- **设置页**：
+  - 帧率面板：60Hz / 120Hz 切换与精准游戏 FPS 计数器。
+  - 可自定义排序的快捷开关网格（支持触摸与 `L1` / `R1` 翻页）：
+    - 厂商开关：按键焦点锁定、性能模式、风扇（关 / 静音 / 智能 / 运动 / 自定义）、清理内存、手柄样式、充电分离、振动、LED 灯、强制横屏、主题模式等。
+    - 系统开关：Wi-Fi、蓝牙、勿扰、飞行模式、投屏。
+    - 工具：触控锁定、截图（上屏 / 下屏 / 双屏拼接）、录屏（含内录与麦克风混音）、扳机模式、80% 充电上限、鼠标模式、按键映射、常亮、Home 锁定、清理全部任务、ClusterTune 等。
+    - 第三方插件开关（零 SDK 插件 API）。
+  - 实时硬件监控：SoC 温度（°C / °F）、风扇转速、CPU / GPU 频率、电池功耗、内存占用。
+- **底栏**：模式、可选的任务按钮、设置；状态栏显示时间、蓝牙、网速、Wi-Fi 与电量。
+- 通过特权窗口类型 `2021` 显示，不会被系统敏感界面（文件、设置、权限弹窗等）隐藏。
 
-| Document | Scope |
+### 上屏设置应用（MainActivity）
+
+- 手柄优先的双栏布局：方向键 / 左摇杆移动，`L1` / `R1` 切换分类，`L2` 微调滑杆，改动实时预览到下屏。
+- 快捷开关的可视化排序（触摸或手柄抓取移动）与分类管理。
+- 外观：AYN Smooth / Retroid Pixel、Retroid 可读性增强、内置与自定义配色、HSV 取色器、Megingiard 配色同步。
+- Android 13–16 Monet 系统主题注入（`FabricatedOverlay`）。
+- 插件管理、广播意图（Broadcast Intents）、更新检查、关于与许可信息。
+
+### 特权服务与恢复机制
+
+- 启动时通过 `PServerBinder`（AYN Thor）或 `PrivilegedHelperMain`（`UID 0` daemon）完成特权操作。
+- 不修改磁盘上的内置 `DualScreenAssistant` 状态：瞬时冻结其进程，卸载或关闭「取代原厂助手」时自动恢复双屏、亮度、触控与系统主题，并重新启动原厂服务。
+- 支持 Direct Boot；在应用被清理或强制停止后由守护进程自动拉起前台服务。
+
+### 语言与自动化
+
+- 应用内语言：跟随系统、English、简体中文。
+- 支持广播意图自动化与第三方插件 API，详见文档。
+
+## 文档
+
+上游的详细技术文档位于 [`docs/`](docs/)：
+
+| 文档 | 内容 |
 | :--- | :--- |
-| **[Security & Privacy Overview](docs/SECURITY.md)** | Executive summary, side-by-side security & privacy comparison against the stock `DualScreenAssistant`, explanation of `PServerBinder` & `PrivilegedHelperMain`, permission breakdown, and automatic uninstall recovery guarantees. |
-| **[Functional Specification](docs/FUNCTIONAL_SPECIFICATION.md)** | Complete user-facing guide covering the physical assistant button state machine, bottom-screen overlay tabs (**Mode** & **Settings**), all **Quick Setting tiles**, modal dialogs, live hardware telemetry, and the top-screen **Companion Settings App** (`MainActivity`). |
-| **[Technical Architecture](docs/TECHNICAL_ARCHITECTURE.md)** | Deep dive into the 3-tier privileged execution model (`PrivilegedBridge` -> `PrivilegedHelperMain` `UID 0` daemon -> `PServerBinder`), ephemeral stock `DualScreenAssistant` suppression, persistent service supervision & uninstall recovery watchdog, and multi-display windowing invariants across AYN Thor (`displayId = 4`) & Retroid Pocket Duo (`displayId = 2`). |
-| **[System Integration & Hardware Reference](docs/SYSTEM_INTEGRATION_REFERENCE.md)** | Complete reference tables for all `Settings.System`/`Global`/`Secure` keys, `SharedPreferences` (`better_dsa_prefs`), system properties (`sys.temp.disabled.touch`, `sys.light.curr.is.show`), vendor Binder services (`IFanControlProvider`, `IOverviewProxy`, `ILauncherProxy`, `IMappingService`), sysfs telemetry paths, and `FabricatedOverlay` Monet keys. |
-| **[AYN Thor Hardware Reference](docs/devices/AYN_THOR.md)** | Complete hardware, AMOLED multi-display (`displayId = 0` & `4`), DDIC TE clock ratio, OLED blanking, thermal/fan/RGB sysfs, Binder IPC, and `DeviceProfile.AYN_THOR` specification. |
-| **[Retroid Pocket Duo Hardware Reference](docs/devices/RETROID_POCKET_DUO.md)** | Complete hardware, Android 16 (`SDK 36`), `4:3` secondary display (`displayId = 2`), `bl_power` backlight blanking, `CQ7790S` thermal/sysfs, `ILauncherProxy` / `com.rp.*` IPC, and `DeviceProfile.RETROID_POCKET_DUO` specification. |
-| **[Device Hardware Profile Template](docs/devices/DEVICE_PROFILE_TEMPLATE.md)** | Standardized 10-section hardware & firmware documentation template (plus read-only ADB discovery commands) for onboarding future dual-screen handhelds. |
-| **[UI Architecture, Custom Widgets & Theming](docs/UI_AND_THEMING.md)** | Specification of the canonical `720dp` `OverlayViewport` + `TccLookSpec` (`AYN Smooth` & `Retroid Pixel`), custom non-Material canvas widgets (`HorizontalSlidingBar`, `HardwareRingGauge`, `FrameRatePanelCard`, `BatteryIconCanvas`), the `AppThemeOption` theme palettes, and the embedded `com.stormpanda.megingiard` gamepad design system. |
-| **[Third-Party Plugin API](docs/PLUGIN_API.md)** | Zero-SDK API (v1) for third-party Android apps to add custom Quick Setting tiles, live chronometers, and native in-overlay picker dialogs via manifest/XML discovery, broadcasts, and `ContentProvider` IPC. See the reference demo project: [bdsa-plugin-api-demo](https://github.com/stormpanda/bdsa-plugin-api-demo). |
-| **[Build, Release & Developer Guide](docs/BUILD_AND_RELEASE.md)** | Developer instructions for keystore signing (`local.properties`), debug builds (`scripts/debug.sh`), release git-flow automation (`scripts/release.sh`), SHA-256 verification (`scripts/generate_checksum.sh`), and ADB inspection commands. |
-| **[Contributing Guidelines](CONTRIBUTING.md)** | Contribution policy (`pr-welcome`-gated PRs, issue guidelines, Plugin API alternative), dual-device hardware invariants, coding conventions, and licensing compliance. |
-| **[Agent Guidelines](AGENTS.md)** | Essential context, architectural invariants, hardware quirks, and workflow rules for AI coding agents working on this project. |
+| [安全与隐私](docs/SECURITY.md) | 与原厂助手的安全对比、特权实现说明 |
+| [功能规格](docs/FUNCTIONAL_SPECIFICATION.md) | 按键状态机、浮层界面、快捷开关与设置应用说明 |
+| [技术架构](docs/TECHNICAL_ARCHITECTURE.md) | 特权执行链路、窗口管理不变量与双设备差异 |
+| [系统集成参考](docs/SYSTEM_INTEGRATION_REFERENCE.md) | Settings 键、SharedPreferences、系统属性与厂商 Binder 服务 |
+| [AYN Thor 硬件参考](docs/devices/AYN_THOR.md) / [Retroid Pocket Duo 硬件参考](docs/devices/RETROID_POCKET_DUO.md) | 机型硬件与固件细节 |
+| [界面与主题](docs/UI_AND_THEMING.md) | 720dp 视口、自定义控件与主题系统 |
+| [插件 API](docs/PLUGIN_API.md) | 第三方插件开发说明 |
+| [广播意图](docs/BROADCAST_INTENTS.md) | 自动化广播接口 |
+| [构建与发布](docs/BUILD_AND_RELEASE.md) | 签名、脚本与发布流程 |
 
----
+> 文档内容主要来自上游项目，个别界面细节（如底栏按钮、语言列表）以本分支代码为准。
 
-## Key Features
+## 构建与安装
 
-### 1. Bottom-Screen Assistant Overlay (`displayId = 4` `1240 × 1080` on AYN Thor • `displayId = 2` `1280 × 960` on Retroid Pocket Duo)
-- **Mode Tab (`Tab 0`)**:
-  - **Screen Mode Control**: Switch between **Dual-screen display** (`0`), **Only top screen** (`1`), and **Only bottom screen** (`2`) with full-bleed status/gesture bar coverage during blanking, plus an optional one-tap **Swap Screens** button that swaps active foreground app tasks between the Top and Bottom screens.
-  - **Brightness Sliders**: Linked **Dual Screen**, **Top Screen**, **Bottom Screen** (with zero-lag hardware `setTemporaryBrightness` during drag and external SystemUI quick-settings slider sync), plus an optional **Stick LED** brightness slider (`0%–100%` on AYN Thor).
-  - **Volume Sliders**: Linked **Dual Screen**, **Top Screen** (`STREAM_MUSIC`), and **Bottom Screen** (`secondary_screen_volume_level`).
-- **Settings Tab (`Tab 1`)**:
-  - **Frame Rate Panel & Accurate Game FPS**: One-tap **`60 HZ MODE` / `120 HZ MODE`** toggle paired with an **Accurate Game FPS Counter** that measures real foreground game/app frame delivery (`ITaskFpsCallback` on Android 14–16 and per-layer `SurfaceFlinger` timestamps calibrated for AYN Thor's AMOLED DDIC TE clock), with an option to switch back to the stock global `SurfaceFlinger` counter.
-  - **Customizable Quick Setting Tiles** in a paged `2 × 4` grid (swipeable by touch or **`L1` / `R1`** shoulder buttons, with optional **Remember Last Open Tab** and **Remember Last Quick Toggle Panel** memory):
-    - **Stock Vendor Toggles (Enabled by default)**: *Key Focus Lock* (preserves `HOME`/`BACK` focus lock across screen-mode changes), *Performance Mode*, *Fan Control* (Off/Quiet/Smart/Sport/Custom `35%–100%`), *Clear Memory*, *Controller Style* (Disabled/Xbox/Odin or Retro), *Charging Separation*, *Vibration*, *LED Lights* (AYN Thor), *Force Landscape*, and *Theme Mode*.
-    - **Android System Toggles (Optional)**: *Wi-Fi*, *Bluetooth*, *Do Not Disturb*, *Airplane Mode*, and *Screen Cast* (launches Android wireless Cast settings on the Top Screen when idle, and disconnects active Chromecast / Miracast sessions in one tap).
-    - **Tools (Optional)**: *Touch Lock*, *Screenshot* (Top / Bottom / Both screens saved to `/sdcard/Pictures/Screenshots`, with a configurable one-tap **Screenshot Display** default and long-press selector with *Set as default*), *Screen Record* (hardware `MediaCodec` H.264 + `48 kHz` AAC recorder for Top, Bottom, or OpenGL ES GPU-composited **Both Screens** at `30`/`60 FPS`, with privileged **Internal Game Audio** loopback + **Microphone** mixing saved to `/sdcard/Movies/ScreenRecordings`), *Trigger Mode* (Analog / Digital / Both), *80% Charge Limit*, *Mouse Mode*, *Key Mapper*, *Keep Screen On*, *Home Lock* (AYN Thor), *Clear All Tasks*, and *ClusterTune* (opens ClusterTune's top-screen profile picker when `com.aure.clustertune` is installed).
-    - **Third-Party Plugin Tiles (Optional)**: Install standalone community plugins built against the [Plugin API](docs/PLUGIN_API.md) (no SDK or background service required) to add custom toggles, dynamic labels/timers, and native in-overlay picker dialogs — see [bdsa-plugin-api-demo](https://github.com/stormpanda/bdsa-plugin-api-demo) for a working example.
-  - **Live Hardware Telemetry Panel**: Real-time **SoC Temperature** (with dynamic thermal tinting and **`°C` / `°F`** switching via Settings or by tapping the `TEMP` readout), **Fan Speed %** (`IFanControlProvider`), and 4 animated `270°` circular ring gauges for **CPU Frequency** (configurable between **Hardware Maximum** and active **Performance Mode Limit**), **GPU Frequency** (`kgsl-3d0`), **Battery Power Draw** (`-20W..+25W`), and **RAM Usage**.
-- **Top Status Bar, Bottom Navigation & Privileged Windowing**:
-  - Status bar with live clock (tap to clean memory), interactive **recording timer/stop pill** while capturing video, Bluetooth indicator, live network RX speed (`KB/S` / `MB/S`), Wi-Fi signal bars, and custom battery icon with charging bolt.
-  - Bottom navigation bar with **Mode**, optional **Tasks** (opens bottom-screen Recents via `IOverviewProxy` / `ILauncherProxy`; toggleable via *Show Tasks Button in Overlay*), **Settings**, and optional **Edit** (launches the Companion App on the Top Screen while keeping the overlay open).
-  - Renders via privileged window type `2021` so Android's `HIDE_NON_SYSTEM_OVERLAY_WINDOWS` security flag (Files, Settings, permission dialogs) never hides the assistant or unblanks a turned-off screen, while coexisting cleanly with vendor `GameAssistant` edge-swipe gestures.
-
-### 2. Top-Screen Companion Settings App (`MainActivity` on `displayId = 0`)
-- **Gamepad-First Two-Pane UI**: Navigate with **D-Pad / Left Stick**, switch categories with **`L1` / `R1`**, adjust sliders with **`L2` fine-step modifier**, and preview every change live on the bottom screen (`displayId = 4` / `2`). Excludes itself from Recents and auto-finishes on exit to keep background RAM free.
-- **Visual Quick Toggles Reordering**: Compact interactive `2 × 4` paged layout preview supporting both touch tap-to-move and gamepad grab-and-move (`A` to grab, D-Pad/`L1`/`R1` to move in real time, `B` to drop), plus categorized toggle visibility management.
-- **Cross-Device UI Looks, Rich Theming & Android 13–16 Monet Injection**:
-  - **Overlay UI Look**: Choose between `Auto`, **AYN Smooth**, and **Retroid Pixel** across any color palette, plus **Improve Retroid Readability** to boost pixel typography sizes across tiles, sliders, telemetry readouts, and dialogs.
-  - **Theme Palettes**: Choose between **Stock** (`Follow System`, `Light`, `Dark`), **Built-in Custom Palettes** (including customizable dark/OLED palettes with accent presets and a **Custom HSV Color Picker**, plus curated fixed color themes), or **Sync with Megingiard** (silently revealed when Megingiard is installed on the device).
-  - **Inject Theme Colors into OS**: Generates a 221-color Android 13–16 dynamic semantic Monet `FabricatedOverlay` set (preserving full Quick Settings accent saturation) to theme Android SystemUI, Quick Settings, Notifications, Settings, and Material You apps system-wide.
-- **Localization, Plugins, Updates & Licenses**:
-  - **Per-App Language Switcher**: Switch between `System Default`, `English`, `繁體中文 (台灣)` (Traditional Chinese), `Русский` (Russian), and `한국어` (Korean) directly in General Settings via Android's `LocaleManager`.
-  - **Plugins Category**: View installed third-party BDSA plugins, check API compatibility, rescan packages, open plugin configuration screens, or jump to Android App Info.
-  - **Updates Tab**: Automatic 24-hour GitHub Release checks (with an in-app update banner), manual **Check for Updates**, and one-tap **Add to Obtainium** deep-link setup.
-  - **Promote to Manager**: Optional toggle in General Settings (*"Good job, assistant! You get a promotion!"*) that renames the app across the launcher and UI to **Better Dual Screen Manager**.
-  - **In-App Licenses & Debug Diagnostics**: Gamepad-scrollable document reader for the app license and bundled third-party font/library notices, plus a **Live System Diagnostics** tab (in debug builds) with real-time status badges and one-tap reconnection for `PrivilegedHelperMain (UID 0)`, `PServerBinder`, Stock `DualScreenAssistant` suppression, and Megingiard IPC.
-
-### 3. Direct Boot, Safe Ephemeral Stock Suppression & Automatic Uninstall Recovery
-- **Direct Boot Support**: Starts automatically on `LOCKED_BOOT_COMPLETED` backed by device-encrypted storage (`DirectBootPrefs`), ensuring physical button handling, screen modes, and user preferences work immediately on boot even before lockscreen unlock.
-- **Zero-Footprint Stock Suppression**: Freezes the persistent stock `com.odin.dualscreen.assistant` / `com.retroidpocket.dualscreen.assistant` in RAM (`SIGSTOP`) without leaving its package or `TccServices` disabled on disk.
-- **Persistent Supervision & Automatic Recovery**: While active, `PrivilegedHelperMain` (`UID 0`) supervises and immediately respawns `AssistantForegroundService` across task clears, RAM cleaners, or `force-stop`. If **Better Dual Screen Assistant** is ever **uninstalled**, **disabled (`pm disable`)**, or **opted out of *Replace Stock Assistant***, the watchdog automatically unblanks both screens (including kernel `bl_power` on Retroid Pocket Duo), restores display brightness and touch (`sys.temp.disabled.touch = "0,0"`), removes any injected OS theme overlay, and wakes/restarts the stock `DualScreenAssistant`.
-
----
-
-## Quick Start (Build & Install)
-
-Ensure your AYN Thor or Retroid Pocket Duo is connected via USB debugging (`adb devices`):
+环境要求：JDK 17、Android SDK Platform 35（AGP 8.13.2、Kotlin 2.2.21）。
 
 ```bash
-# Build and install the Debug APK in one step:
-./scripts/debug.sh build-install
+# Linux / macOS
+./gradlew assembleDebug
 
-# Or build and install the minified Release APK:
-./scripts/release.sh build-install
-
-# Start the foreground service immediately via ADB:
-adb shell am start-foreground-service \
-  -n com.stormpanda.betterdualscreenassistant/.service.AssistantForegroundService
+# Windows
+gradlew.bat assembleDebug
 ```
 
-See [`docs/BUILD_AND_RELEASE.md`](docs/BUILD_AND_RELEASE.md) for keystore setup, release branch automation, and troubleshooting commands.
+产物位于 `app/build/outputs/apk/debug/app-debug.apk`，安装到设备：
 
----
+```bash
+adb install -r app/build/outputs/apk/debug/app-debug.apk
+```
 
-## License
+- 签名可在 `local.properties` 中通过 `bdsa.keystore.file`、`bdsa.keystore.password`、`bdsa.keystore.alias`、`bdsa.keystore.key.password` 配置；未配置时使用调试签名。
+- `scripts/debug.sh` 与 `scripts/release.sh` 需在 macOS 下使用（zsh）；Windows 下建议直接运行 Gradle 任务。
+- 安装后需在应用内开启「取代原厂助手」并授予所需权限。
 
-Better Dual Screen Assistant is a proprietary, source-available project. It is licensed under the custom **Better Dual Screen Assistant Source-Available License (Version 1.1)**.
+## 许可与致谢
 
-- **Source Code & Binaries:** You are permitted to view the source code, compile it, and run the application solely for your own **personal, non-commercial use**.
-- **Third-Party Plugins:** Independent third-party plugins integrating with the [Plugin API](docs/PLUGIN_API.md) are permitted only if they are completely free and non-commercial (optional non-gated donations allowed), publicly source-available for user inspection, and link back to this repository (unless granted separate written permission).
-- **Prohibitions:** Any commercial exploitation, redistribution of modified source/binaries, and pre-installation or bundling on commercial hardware/devices without prior written consent are strictly prohibited.
-- **Open Source Transition Commitment:** The Copyright Holder commits to transitioning the entire codebase to a fully permissive, OSI-approved open-source license (such as MIT or Apache 2.0) with full redistribution rights in the event that active development is permanently discontinued without a successor.
+本项目沿用上游的 **Better Dual Screen Assistant Source-Available License v1.1**：允许查看源码、编译并在自有设备上进行个人非商业使用；禁止商业利用、重新分发修改后的源码或 APK。详见 [LICENSE](LICENSE)，第三方字体与组件声明见 [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)。
 
-For the full terms and conditions, please refer to the [LICENSE](LICENSE) file at the root of the repository, [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) for bundled open-source font and library attributions, and [CONTRIBUTING.md](CONTRIBUTING.md) before submitting contributions.
+感谢上游作者 [stormpanda](https://github.com/stormpanda) 及所有贡献者。
