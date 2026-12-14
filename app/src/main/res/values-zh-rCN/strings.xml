@@ -1,0 +1,520 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- App Names -->
+    <string name="app_name">Better Dual Screen Assistant</string>
+    <string name="app_name_manager">Better Dual Screen Manager</string>
+
+    <!-- Language Settings -->
+    <string name="language_system_default">跟随系统</string>
+    <string name="settings_language">语言</string>
+    <string name="settings_language_desc">独立于 Android 系统语言，自定义此应用程序的显示语言</string>
+
+    <!-- Foreground Service & Notifications -->
+    <string name="notification_channel_assistant_name">双屏幕助手服务</string>
+    <string name="notification_channel_manager_name">双屏幕管理员服务</string>
+    <string name="notification_channel_desc_ayn">保持双屏幕浮动窗口与实体 AYN 键处理程序处于待命状态</string>
+    <string name="notification_channel_desc_retroid">保持双屏幕浮动窗口与实体双屏幕键处理程序处于待命状态</string>
+    <string name="notification_ready_text_ayn">实体 AYN 键与双屏幕控制已就绪</string>
+    <string name="notification_ready_text_retroid">实体双屏幕键与双屏幕控制已就绪</string>
+    <string name="notification_recording_top_text">正在录制上屏幕 — 点击「停止」即可保存</string>
+    <string name="notification_recording_bottom_text">正在录制下屏幕 — 点击「停止」即可保存</string>
+    <string name="notification_recording_both_text">正在录制双屏幕 — 点击「停止」即可保存</string>
+    <string name="notification_action_stop_recording">停止录影</string>
+
+    <!-- Device Profiles -->
+    <string name="controller_standard_label_odin">Odin</string>
+    <string name="controller_standard_label_retro">Retro</string>
+    <string name="tip_content_text">关闭副屏幕后，可按下 AYN 键唤醒屏幕。</string>
+    <string name="tip_content_text_retroid">关闭下屏幕后，可长按或按下双屏幕键唤醒屏幕。</string>
+
+    <!-- Overlay Screen Control, Sliders, Telemetry & Navigation -->
+    <string name="current_frame_rate_tip">目前 FPS</string>
+    <string name="frame_rate_mode_text">%1$d Hz 模式</string>
+    <string name="dualscreen_asynchronous_display">双屏幕</string>
+    <string name="only_theupper_screen_displayed">仅上屏幕</string>
+    <string name="only_following_screen_displayed">仅下屏幕</string>
+    <string name="swap_screens_mode_text">互换屏幕</string>
+    <string name="sliding_dual_screen">双屏幕</string>
+    <string name="sliding_main_screen">上屏幕</string>
+    <string name="sliding_secondary_screen">下屏幕</string>
+    <string name="sliding_stick_led">摇杆灯效</string>
+    <string name="navigation_screen_control_text">模式</string>
+    <string name="navigation_task_manage_text">任务</string>
+    <string name="navigation_system_set_text">设置</string>
+    <string name="navigation_edit_text">编辑</string>
+    <string name="hardware_label_temp">温度</string>
+    <string name="hardware_label_fan">风扇</string>
+    <string name="hardware_label_cpu">CPU</string>
+    <string name="hardware_label_gpu">GPU</string>
+    <string name="hardware_label_pwr">功耗</string>
+    <string name="hardware_label_ram">RAM</string>
+    <string name="status_cd_bluetooth">蓝牙</string>
+    <string name="status_cd_wifi">Wi-Fi</string>
+
+    <!-- Overlay Stock Quick Toggles & Dialogs -->
+    <string name="key_focus_mode_title_text">焦点模式</string>
+    <string name="key_focus_mode_touch_switchable">自动锁定</string>
+    <string name="key_focus_mode_lock_on_upper_screen">上屏幕</string>
+    <string name="key_focus_mode_lock_on_lower_screen">下屏幕</string>
+    <string name="text_performance_mode_title">性能模式</string>
+    <string name="text_performance_mode_normal">标准性能</string>
+    <string name="text_performance_mode_performance">中性能</string>
+    <string name="text_performance_mode_height_performance">高性能</string>
+    <string name="text_fan_control_title">风扇控制</string>
+    <string name="text_fan_control_off">已关闭</string>
+    <string name="text_fan_control_low_speed">靜音模式</string>
+    <string name="text_fan_control_smart">智能模式</string>
+    <string name="text_fan_control_medium_speed">运动模式</string>
+    <string name="text_fan_control_custom">自定义</string>
+    <string name="text_handle_style_title">手柄配置</string>
+    <string name="fan_option_xbox_style">Xbox 风格</string>
+    <string name="fan_option_odin_style">标准风格</string>
+    <string name="fan_option_retro_style">Retro 风格</string>
+    <string name="fan_option_disable">停用</string>
+    <string name="text_clear_memory_title">清理内存</string>
+    <string name="text_charging_separation_title">旁路供电</string>
+    <string name="text_vibration_open_title">震动反馈</string>
+    <string name="text_led_lights_open_title">氛围灯效</string>
+    <string name="force_landscape_mode_text">强制横向</string>
+    <string name="text_theme_mode_title">主題模式</string>
+    <string name="text_system_theme">系统主題</string>
+    <string name="text_light_theme">淺色主題</string>
+    <string name="text_dark_theme">深色主題</string>
+    <string name="tip_title_text">提示</string>
+    <string name="tip_dialog_cb_text_no_more_tip">不再显示</string>
+    <string name="cancel">取消</string>
+    <string name="confirm">确认</string>
+
+    <!-- Overlay Extended Quick Toggle Labels & Dialogs -->
+    <string name="qs_label_screen_cast_casting">投放中</string>
+    <string name="qs_label_screen_cast_connecting">连线中…</string>
+    <string name="qs_label_touch_locked">已锁定触控</string>
+    <string name="qs_label_screenshot_top">截取：上屏幕</string>
+    <string name="qs_label_screenshot_bottom">截取：下屏幕</string>
+    <string name="qs_label_screenshot_both">截取：双屏幕</string>
+    <string name="qs_label_screen_record_stop">停止 (%1$s)</string>
+    <string name="qs_label_trigger_analog">板機：模拟</string>
+    <string name="qs_label_trigger_digital">板機：数字</string>
+    <string name="qs_label_trigger_both">板機：双模式</string>
+    <string name="dialog_theme_stock_format">%1$s（原厂）</string>
+    <string name="dialog_theme_sync_format">%1$s（%2$s）</string>
+    <string name="dialog_trigger_mode_title">L2 / R2 板機模式</string>
+    <string name="dialog_trigger_mode_both">双模式（模拟＋数字）</string>
+    <string name="dialog_trigger_mode_analog">仅模拟</string>
+    <string name="dialog_trigger_mode_digital">仅数字</string>
+    <string name="dialog_screenshot_title">截取屏幕画面</string>
+    <string name="dialog_screen_target_top">上屏幕</string>
+    <string name="dialog_screen_target_bottom">下屏幕</string>
+    <string name="dialog_screen_target_both">双屏幕</string>
+    <string name="dialog_screenshot_combine_both">合并双屏幕画面</string>
+    <string name="dialog_screenshot_set_as_default">設为预设</string>
+    <string name="dialog_screen_record_title">录制屏幕画面</string>
+    <string name="dialog_screen_record_internal_audio">游戏内部音訊</string>
+    <string name="dialog_screen_record_microphone">麦克风</string>
+    <string name="dialog_screen_record_frame_rate">更新率</string>
+    <string name="dialog_screen_record_fps_option">%1$d FPS</string>
+    <string name="dialog_theme_inject_os_colors">将主題色彩套用至系统</string>
+    <string name="dialog_fan_speed_cd">风扇轉速</string>
+
+    <!-- Overlay Toasts -->
+    <plurals name="toast_clean_process_result">
+        <item quantity="other">已清理 %1$d 个处理程序，剩餘内存 %2$s</item>
+    </plurals>
+    <string name="toast_clean_process_successful">清理完成</string>
+    <plurals name="toast_cleared_recent_apps">
+        <item quantity="other">已清除 %1$d 个最近使用的应用程序</item>
+    </plurals>
+    <string name="toast_cleared_recent_apps_zero">已清除最近使用的应用程序</string>
+    <string name="toast_clear_recent_apps_failed">无法清除最近使用的应用程序</string>
+    <string name="toast_swapped_screens">已互换上下屏幕应用程序</string>
+    <string name="toast_swap_screens_none">没有可移動的前景应用程序可互换</string>
+    <string name="toast_touch_lock_enabled_assistant">已锁定下屏幕触控（开启助手即可解鎖）</string>
+    <string name="toast_touch_lock_enabled_manager">已锁定下屏幕触控（开启管理员即可解鎖）</string>
+    <string name="toast_touch_lock_disabled">已解鎖下屏幕触控</string>
+    <string name="toast_screenshot_top_saved">已将上屏幕截取画面保存至 Pictures/Screenshots</string>
+    <string name="toast_screenshot_bottom_saved">已将下屏幕截取画面保存至 Pictures/Screenshots</string>
+    <string name="toast_screenshot_both_saved">已将双屏幕截取画面保存至 Pictures/Screenshots</string>
+    <string name="toast_screenshot_top_failed">截取上屏幕画面失敗</string>
+    <string name="toast_screenshot_bottom_failed">截取下屏幕画面失敗</string>
+    <string name="toast_screenshot_both_failed">截取双屏幕画面失敗</string>
+    <string name="toast_recording_low_storage_start">保存空間不足（&lt;250 MB），无法开始录影</string>
+    <string name="toast_recording_start_failed">无法啟動屏幕录影</string>
+    <string name="toast_recording_saved_to_movies">已将屏幕录影保存至 Movies/ScreenRecordings</string>
+    <string name="toast_recording_saved_low_storage">已保存录影（因保存空間不足而停止）</string>
+    <string name="toast_recording_stopped">已停止屏幕录影</string>
+    <string name="toast_cast_settings_unavailable">此设备无法使用投放设置</string>
+    <string name="toast_cast_choose_on_top">请在上屏幕选择投放设备</string>
+    <string name="toast_screen_cast_disconnect_failed">无法中斷屏幕投放连线</string>
+    <string name="toast_screen_cast_disconnected_device">已中斷与 %1$s 的连线</string>
+    <string name="toast_screen_cast_disconnected">已中斷屏幕投放</string>
+    <string name="toast_clustertune_not_installed">尚未安裝 ClusterTune</string>
+    <string name="toast_clustertune_top_screen_off">上屏幕已关闭 — 请先切換至双屏幕或仅上屏幕模式</string>
+    <string name="toast_clustertune_overlay_permission_denied">请先在 ClusterTune 中启用浮动窗口權限</string>
+    <string name="toast_clustertune_open_failed">无法开启 ClusterTune</string>
+
+    <!-- Quick Setting Categories & Tiles Metadata -->
+    <string name="qs_cat_stock_title">原厂 %1$s 快速图塊</string>
+    <string name="qs_cat_stock_desc">内建 %1$s 双屏幕助手快速设置（预设开启）</string>
+    <string name="qs_cat_android_system_title">Android 系统图塊</string>
+    <string name="qs_cat_android_system_desc">标准 Android 无线通訊、通知与显示控制（预设关闭）</string>
+    <string name="qs_cat_tools_title">實用工具</string>
+    <string name="qs_cat_tools_desc">双屏幕多工公用程序与 %1$s 硬体工具（预设关闭）</string>
+
+    <string name="qs_tile_focus_lock_title">按键\n焦点锁定</string>
+    <string name="qs_tile_focus_lock_desc">切換手柄焦点至上屏幕、下屏幕或触控自动切換模式</string>
+    <string name="qs_tile_performance_mode_title">性能模式</string>
+    <string name="qs_tile_performance_mode_desc">在标准、中性能与高性能设置档之間切換</string>
+    <string name="qs_tile_fan_control_title">风扇控制</string>
+    <string name="qs_tile_fan_control_desc">设置散熱风扇模式或自定义风扇轉速</string>
+    <string name="qs_tile_clear_memory_title">清理\n内存</string>
+    <string name="qs_tile_clear_memory_desc">釋放背景内存并关闭非必要背景处理程序</string>
+    <string name="qs_tile_controller_style_title">手柄配置</string>
+    <string name="qs_tile_controller_style_desc">在 Xbox、%1$s 或停用手柄按键配置之間切換</string>
+    <string name="qs_tile_charging_separation_title">旁路供电</string>
+    <string name="qs_tile_charging_separation_desc">略過电池充电并直接透過 USB-C 为设备供电</string>
+    <string name="qs_tile_vibration_title">震动反馈</string>
+    <string name="qs_tile_vibration_desc">切換系统触觉反馈与震动</string>
+    <string name="qs_tile_ambient_light_title">氛围灯效</string>
+    <string name="qs_tile_ambient_light_desc">切換摇杆与侧边 RGB 氛围灯光</string>
+    <string name="qs_tile_force_landscape_title">强制横向</string>
+    <string name="qs_tile_force_landscape_desc">强制下屏幕应用程序以横向显示</string>
+    <string name="qs_tile_theme_mode_title">主題模式</string>
+    <string name="qs_tile_theme_mode_desc">切換助手浮动窗口与系统主題配色</string>
+    <string name="qs_tile_theme_mode_desc_manager">切換管理员浮动窗口与系统主題配色</string>
+    <string name="qs_tile_wifi_title">Wi-Fi</string>
+    <string name="qs_tile_wifi_desc">切換 Wi-Fi 无线网络连线</string>
+    <string name="qs_tile_bluetooth_title">蓝牙</string>
+    <string name="qs_tile_bluetooth_desc">切換蓝牙连线状态</string>
+    <string name="qs_tile_dnd_title">勿扰模式</string>
+    <string name="qs_tile_dnd_desc">游戏期間靜音通知与提醒</string>
+    <string name="qs_tile_airplane_mode_title">飞行模式</string>
+    <string name="qs_tile_airplane_mode_desc">关闭所有无线通訊以節省电力</string>
+    <string name="qs_tile_screen_cast_title">屏幕投放</string>
+    <string name="qs_tile_screen_cast_desc">透過 Chromecast 或 Miracast 无线投放画面，或中斷目前的投放连线</string>
+    <string name="qs_tile_touch_lock_title">触控锁定</string>
+    <string name="qs_tile_touch_lock_desc">停用下屏幕触控输入并维持画面显示</string>
+    <string name="qs_tile_screenshot_title">屏幕截取</string>
+    <string name="qs_tile_screenshot_desc">截取上屏幕、下屏幕或双屏幕画面</string>
+    <string name="qs_tile_screen_record_title">屏幕录影</string>
+    <string name="qs_tile_screen_record_desc">录制上屏幕、下屏幕或双屏幕的影片与音訊</string>
+    <string name="qs_tile_trigger_mode_title">板機模式</string>
+    <string name="qs_tile_trigger_mode_desc">在模拟、数字与双模式之間切換 L2/R2 板機输入</string>
+    <string name="qs_tile_charge_limit_80_title" formatted="false">80%\n充电上限</string>
+    <string name="qs_tile_charge_limit_80_desc" formatted="false">将充电上限限制在 80% 以保護电池長期健康度</string>
+    <string name="qs_tile_gamepad_mouse_mode_title">鼠标模式</string>
+    <string name="qs_tile_gamepad_mouse_mode_desc">切換虛擬手柄轉鼠标游标模式</string>
+    <string name="qs_tile_key_mapper_title">按键映射</string>
+    <string name="qs_tile_key_mapper_desc">切換 %1$s 屏幕按键映射（Key Adapter）</string>
+    <string name="qs_tile_keep_screen_on_title">保持\n屏幕常亮</string>
+    <string name="qs_tile_keep_screen_on_desc">防止屏幕因閒置而自动休眠</string>
+    <string name="qs_tile_prevent_accidental_home_title">锁定\n主画面键</string>
+    <string name="qs_tile_prevent_accidental_home_desc">防止游戏期間誤触主画面键</string>
+    <string name="qs_tile_clear_all_tasks_title">清除\n所有任务</string>
+    <string name="qs_tile_clear_all_tasks_desc">关闭所有最近使用的应用程序任务而不终止背景服务</string>
+    <string name="qs_tile_cluster_tune_desc">在上屏幕开启 ClusterTune 设置档选择彈出窗口</string>
+
+    <!-- Themes & UI Look -->
+    <string name="ui_look_auto">自动</string>
+    <string name="ui_look_auto_with_native">自动 (%1$s)</string>
+    <string name="ui_look_ayn_smooth">AYN 圓潤风格</string>
+    <string name="ui_look_ayn_short">AYN</string>
+    <string name="ui_look_retroid_pixel">Retroid 像素风格</string>
+    <string name="ui_look_retroid_short">Retroid</string>
+
+    <string name="theme_stock_system">跟随系统（原厂）</string>
+    <string name="theme_stock_system_short">跟随系统</string>
+    <string name="theme_stock_light">淺色（原厂）</string>
+    <string name="theme_stock_light_short">淺色</string>
+    <string name="theme_stock_dark">深色（原厂）</string>
+    <string name="theme_stock_dark_short">深色</string>
+    <string name="theme_sync_megingiard">与 Megingiard 同步</string>
+    <string name="theme_sync_megingiard_short">Megingiard 同步</string>
+    <string name="theme_megingiard_dark">深色</string>
+    <string name="theme_megingiard_dark_oled">純黑 OLED</string>
+    <string name="theme_norse_forest">北歐森林</string>
+    <string name="theme_mjolnir_steel">雷神之鎚鋼鐵</string>
+    <string name="theme_mjolnir_short">雷神之鎚</string>
+    <string name="theme_valhalla_sunset">英靈殿日落</string>
+    <string name="theme_valhalla_short">英靈殿</string>
+    <string name="theme_aurora_borealis">極光</string>
+    <string name="theme_aurora_short">極光</string>
+    <string name="theme_retro_phosphor">復古螢光綠</string>
+    <string name="theme_royal_asgard">皇家阿斯嘉</string>
+    <string name="theme_niflheim_dusk">尼福爾海姆暮色</string>
+    <string name="theme_niflheim_short">尼福爾海姆</string>
+    <string name="theme_source_stock">原厂</string>
+    <string name="theme_source_sync_megingiard">与 Megingiard 同步</string>
+    <string name="theme_source_custom_palette">自定义配色</string>
+
+    <!-- Companion Settings Categories & Sub-pages -->
+    <string name="settings_cat_general">一般</string>
+    <string name="settings_cat_quick_toggles">快速图塊</string>
+    <string name="settings_cat_appearance">外觀</string>
+    <string name="settings_cat_updates">更新</string>
+    <string name="settings_cat_diagnostics">诊断</string>
+    <string name="settings_subpage_custom_color">自定义颜色</string>
+    <string name="settings_subpage_enable_disable">启用 / 停用</string>
+    <string name="settings_subpage_licenses">授权与声明</string>
+    <string name="settings_subpage_license_app">应用程序授权</string>
+    <string name="settings_subpage_license_androidx">AndroidX 与 Compose</string>
+    <string name="settings_subpage_license_kotlin">Kotlin 与 Coroutines</string>
+
+    <!-- Companion Settings: General -->
+    <string name="settings_replace_stock_title">取代原厂助手</string>
+    <string name="settings_replace_stock_desc_active_ayn">已停用原厂 DualScreenAssistant；按下实体 AYN 键将开启 %1$s</string>
+    <string name="settings_replace_stock_desc_active_retroid">已停用原厂 DualScreenAssistant；按下实体双屏幕键将开启 %1$s</string>
+    <string name="settings_replace_stock_desc_inactive_ayn">目前使用原厂 DualScreenAssistant；启用后可接管实体 AYN 键</string>
+    <string name="settings_replace_stock_desc_inactive_retroid">目前使用原厂 DualScreenAssistant；启用后可接管实体双屏幕键</string>
+    <string name="settings_accurate_game_fps_title">精准游戏 FPS 计数器</string>
+    <string name="settings_accurate_game_fps_desc">量测目前显示器前景游戏／应用程序的真实画面更新率，取代原厂全域 SurfaceFlinger 计数器</string>
+    <string name="settings_cpu_max_speed_mode_title">CPU 最高频率模式</string>
+    <string name="settings_cpu_max_speed_mode_desc">显示芯片真实硬体最高频率（AYN Thor 风格）或目前性能模式上限（Retroid Duo 风格）</string>
+    <string name="settings_cpu_max_speed_perf_limit">性能模式上限</string>
+    <string name="settings_cpu_max_speed_hardware_max">硬体最大值</string>
+    <string name="settings_temp_unit_title">温度单位</string>
+    <string name="settings_temp_unit_desc">设置浮动窗口 CPU 温度显示为摄氏（°C）或华氏（°F），亦可直接点击温度卡片切換</string>
+    <string name="settings_temp_unit_celsius">摄氏 (°C)</string>
+    <string name="settings_temp_unit_fahrenheit">华氏 (°F)</string>
+    <string name="settings_screenshot_display_title">预设截取屏幕</string>
+    <string name="settings_screenshot_display_desc">选择点击屏幕截取快速图塊时直接截取的显示器，或选择「每次询问」于每次点击时挑选（长按图塊可隨时选择）</string>
+    <string name="settings_screenshot_ask_every_time">每次询问</string>
+    <string name="settings_screenshot_top">上屏幕</string>
+    <string name="settings_screenshot_bottom">下屏幕</string>
+    <string name="settings_screenshot_both">双屏幕</string>
+    <string name="settings_screenshot_combine_both_title">双屏幕合并截图</string>
+    <string name="settings_screenshot_combine_both_desc">截取双屏幕时，将上下画面垂直合并为单一张图片，而非另存两个独立文件</string>
+    <string name="settings_hw_short_press_title_retroid">Home 键双击</string>
+    <string name="settings_hw_short_press_desc_retroid">双击 Home 键切换 %1$s 或唤醒下屏幕</string>
+    <string name="settings_hw_long_press_title_retroid">Home 键长按</string>
+    <string name="settings_hw_long_press_desc_retroid">长按 Home 键关闭或开启下屏幕</string>
+    <string name="settings_show_edit_button_title">在浮动窗口显示编辑按钮</string>
+    <string name="settings_show_edit_button_desc">在底部导航列显示「编辑」按钮，点击后可于上屏幕开启设置并维持浮动窗口开启</string>
+    <string name="settings_show_tasks_button_title">在浮动窗口显示任务按钮</string>
+    <string name="settings_show_tasks_button_desc">在底部导航列显示「任务」按钮，点击后可于下屏幕开启最近使用的应用程序切换器</string>
+    <string name="settings_remember_last_tab_title">記住上次开启的分頁</string>
+    <string name="settings_remember_last_tab_desc_assistant">重新开启助手时保留上次开启的浮动窗口分頁（模式或设置）</string>
+    <string name="settings_remember_last_tab_desc_manager">重新开启管理员时保留上次开启的浮动窗口分頁（模式或设置）</string>
+    <string name="settings_remember_last_qs_page_title">記住上次快速图塊页面</string>
+    <string name="settings_remember_last_qs_page_desc_assistant">切換分頁或重新开启助手时保留上次开启的快速图塊页面</string>
+    <string name="settings_remember_last_qs_page_desc_manager">切換分頁或重新开启管理员时保留上次开启的快速图塊页面</string>
+    <string name="settings_show_swap_screens_title">显示互换屏幕按钮</string>
+    <string name="settings_show_swap_screens_desc">在「模式」分頁的屏幕控制卡片中显示第 4 个按钮，可互换上下屏幕的前景应用程序</string>
+    <string name="settings_show_led_slider_title">显示摇杆灯效亮度滑桿</string>
+    <string name="settings_show_led_slider_desc">在「模式」分頁新增第 4 條亮度滑桿以控制摇杆与氛围灯亮度</string>
+    <string name="settings_confirm_close_bottom_title">关闭下屏幕前显示确认提示</string>
+    <string name="settings_confirm_close_bottom_desc">在关闭下屏幕显示前显示唤醒方式提醒对話框</string>
+    <string name="settings_promote_manager_title">幹得好，助手！你升職了！</string>
+    <string name="settings_promote_manager_desc_promoted">已升级为 Better Dual Screen Manager（关闭開關可降级）</string>
+    <string name="settings_promote_manager_desc_unpromoted">将应用程序升级为 Better Dual Screen Manager</string>
+    <string name="settings_toast_promoted">恭喜升職！</string>
+    <string name="settings_toast_demoted">回到助手崗位。</string>
+    <string name="settings_licenses_title">授权条款与第三方声明</string>
+    <string name="settings_licenses_desc">Source-Available 应用程序授权条款与內附第三方字体及库致謝</string>
+    <string name="settings_action_view">查看</string>
+
+    <!-- Companion Settings: Quick Toggles -->
+    <string name="settings_qs_layout_title">快速设置版面配置</string>
+    <string name="settings_qs_reorder_idle">按 A 键使用方向键调整顺序，或点击图塊后再点击目标位置移動</string>
+    <string name="settings_qs_reorder_moving">正在移動「%1$s」— 使用方向键调整位置，按 A 或 B 放下</string>
+    <string name="settings_qs_reorder_selected">已選取 #%1$d「%2$s」— 按 A 键抓取并移動，按 B 键退出</string>
+    <string name="settings_qs_reorder_fallback">使用方向键選取图塊，按 A 键抓取移動，或按 B 键退出</string>
+    <string name="settings_qs_pill_moving">移動中 #%1$d</string>
+    <string name="settings_qs_pill_slot">位置 #%1$d</string>
+    <string name="settings_qs_pill_reorder">调整顺序</string>
+    <string name="settings_qs_enable_disable_title">启用 / 停用图塊</string>
+    <string name="settings_qs_enable_disable_desc">设置 %1$s、Android 系统图塊与實用工具</string>
+    <plurals name="settings_qs_active_count_pill">
+        <item quantity="other">已启用 %1$d / %2$d</item>
+    </plurals>
+    <string name="settings_qs_reset_title">重設快速图塊</string>
+    <string name="settings_qs_reset_confirm_title">确认重設为预设值</string>
+    <string name="settings_qs_reset_desc_modified">还原预设的图塊顺序与分類显示状态</string>
+    <string name="settings_qs_reset_desc_default">所有图塊目前皆为预设顺序与显示状态</string>
+    <string name="settings_qs_reset_confirm_desc">再按一次 A 键重設图塊顺序与显示状态，或按 B 键取消</string>
+    <string name="settings_action_reset">重設</string>
+    <string name="settings_action_confirm_reset">确认重設</string>
+    <plurals name="settings_qs_visibility_header">
+        <item quantity="other">图塊显示状态（已启用 %1$d / %2$d）</item>
+    </plurals>
+    <string name="settings_qs_visibility_desc">「%1$s」预设为启用；Android 系统图塊与實用工具预设为停用。至少須保留 1 个图塊启用。</string>
+    <string name="settings_qs_category_count_header">%1$s（%2$d / %3$d）</string>
+    <string name="settings_qs_min_one_required">%1$s（至少須保留 1 个图塊启用）</string>
+
+    <!-- Companion Settings: Appearance -->
+    <string name="settings_theme_source_title">主題来源</string>
+    <string name="settings_theme_source_desc_with_sync">选择原厂主題、即时 Megingiard 同步或独立自定义配色</string>
+    <string name="settings_theme_source_desc_no_sync">选择原厂主題或独立自定义配色</string>
+    <string name="settings_stock_theme_title">原厂主題模式</string>
+    <string name="settings_stock_theme_desc">选择内建 %1$s 双屏幕助手外觀</string>
+    <string name="settings_megingiard_sync_title">即时 Megingiard 主題同步</string>
+    <string name="settings_megingiard_sync_desc">已与 Megingiard 同步（%1$s）</string>
+    <string name="settings_megingiard_sync_pill">已同步</string>
+    <string name="settings_custom_palette_title">自定义配色</string>
+    <string name="settings_custom_palette_desc_assistant">设置啟動器与助手浮动窗口的色彩配置</string>
+    <string name="settings_custom_palette_desc_manager">设置啟動器与管理员浮动窗口的色彩配置</string>
+    <string name="settings_accent_color_title">強调色</string>
+    <string name="settings_accent_color_desc">为「%1$s」选择预设亮點強调色</string>
+    <string name="settings_custom_color_title">自定义颜色</string>
+    <string name="settings_custom_color_desc">微调色相、饱和度与亮度以建立自定义強调色</string>
+    <string name="settings_ui_look_title">浮动窗口介面风格</string>
+    <string name="settings_ui_look_desc">在所有主題中套用圓潤 AYN 风格或像素藝術 Retroid 风格</string>
+    <string name="settings_retroid_readability_title">提升 Retroid 风格可讀性</string>
+    <string name="settings_retroid_readability_desc">使用 Retroid 介面风格时放大浮动窗口图塊、滑桿、遙測數值与对話框的像素字体</string>
+    <string name="settings_inject_os_theme_title">将主題色彩注入系统</string>
+    <string name="settings_inject_os_theme_desc">透過 theme_customization_overlay_packages 将目前主題配色套用至 Android 系统介面与设置</string>
+    <string name="settings_overlay_transparency_title">浮动窗口背景透明度</string>
+    <string name="settings_overlay_transparency_desc">调整浮动窗口背景的透明度，讓下方屏幕的应用程序透出</string>
+    <string name="settings_overlay_card_transparency_title">浮动窗口卡片透明度</string>
+    <string name="settings_overlay_card_transparency_desc">调整背景上方浮动窗口卡片的透明度</string>
+    <string name="settings_overlay_blur_title">浮动窗口模糊</string>
+    <string name="settings_overlay_blur_desc">当透明度高于 0% 时，模糊浮动窗口背后的下方屏幕画面</string>
+
+    <!-- Companion Settings: Custom Color Sub-page -->
+    <string name="settings_color_hue_title">色相</string>
+    <string name="settings_color_hue_desc">色環上的基礎色相角度</string>
+    <string name="settings_color_saturation_title">饱和度</string>
+    <string name="settings_color_saturation_desc">从中性灰階到純粹鮮豔色彩的強度</string>
+    <string name="settings_color_brightness_title">亮度</string>
+    <string name="settings_color_brightness_desc">強调色的明暗程度</string>
+    <string name="settings_color_undo_title">恢复颜色变更</string>
+    <string name="settings_color_undo_desc_changed">从 %1$s 还原回 %2$s</string>
+    <string name="settings_color_undo_desc_unchanged">尚无未保存的颜色调整（%1$s）</string>
+    <string name="settings_color_action_undo">恢复</string>
+    <string name="settings_color_save_title">保存颜色</string>
+    <string name="settings_color_save_desc">将 %1$s 套用为自定义強调色</string>
+
+    <!-- Companion Settings: Licenses & Notices -->
+    <string name="licenses_section_app">应用程序授权</string>
+    <string name="licenses_app_desc">© 2026 Maik Thomalla / Stormpanda • 专有原始码可用授权（仅限个人非商業免費使用，非開源授权）</string>
+    <string name="licenses_app_pill">原始码可用 v1.1</string>
+    <string name="licenses_section_fonts">第三方開源字体</string>
+    <string name="licenses_fusion_pixel_title">Fusion Pixel 12px Monospaced</string>
+    <string name="licenses_fusion_pixel_desc">© 2022 TakWolf • 內附像素介面标签字体（含新增西里爾字母，res/font/tcc_pixel_label.ttf）</string>
+    <string name="licenses_dosiyagi_title">DOSIyagiBoldface</string>
+    <string name="licenses_dosiyagi_desc">© 2022 Damheo Lee • 內附像素數值显示字体 (res/font/tcc_pixel_display.ttf)</string>
+    <string name="licenses_dosiyagi_action">MIT（仅限字体）</string>
+    <string name="licenses_section_libraries">第三方開源库</string>
+    <string name="licenses_androidx_title">AndroidX 与 Jetpack Compose</string>
+    <string name="licenses_androidx_desc">© The Android Open Source Project • Android Jetpack 与 Compose 介面执行环境 (androidx.*)</string>
+    <string name="licenses_kotlin_title">Kotlin 标准库与 Coroutines</string>
+    <string name="licenses_kotlin_desc">© 2010–2025 JetBrains s.r.o. 及贡献者 • Kotlin 执行环境与協程 (org.jetbrains.*)</string>
+    <string name="licenses_detail_app_title">Better Dual Screen Assistant 原始码可用授权 v1.1</string>
+    <string name="licenses_detail_app_scope">适用于 Better Dual Screen Assistant 原始码与 APK 建置版本（仅限个人非商業免費使用）。</string>
+    <string name="licenses_detail_fusion_pixel_title">Fusion Pixel 12px Monospaced — SIL 开放字体授权 1.1</string>
+    <string name="licenses_detail_fusion_pixel_scope">字体授权範围（仅限 Fusion Pixel）：仅适用于 TakWolf 所制作之內附 Fusion Pixel 字体 res/font/tcc_pixel_label.ttf（已修改：新增西里爾字母，并依 OFL 保留字体名稱条款重新命名家族名稱）。</string>
+    <string name="licenses_detail_dosiyagi_title">DOSIyagiBoldface — MIT 授权（仅限字体文件）</string>
+    <string name="licenses_detail_dosiyagi_scope">字体授权範围（仅限 DOSIyagiBoldface）：仅适用于 Damheo Lee 所制作之 res/font/tcc_pixel_display.ttf，不适用于 Better Dual Screen Assistant。</string>
+    <string name="licenses_detail_androidx_title">AndroidX 与 Jetpack Compose — Apache 授权 2.0</string>
+    <string name="licenses_detail_androidx_scope">仅适用于未經修改之 Android Jetpack 与 Jetpack Compose 执行环境库 (androidx.*)。</string>
+    <string name="licenses_detail_kotlin_title">Kotlin 标准库与 Coroutines — Apache 授权 2.0</string>
+    <string name="licenses_detail_kotlin_scope">仅适用于未經修改之 Kotlin 标准库与 Kotlinx Coroutines 执行环境库 (org.jetbrains.*)。</string>
+    <string name="licenses_detail_default_title">授权声明</string>
+    <string name="licenses_link_open">开启 ↗</string>
+    <string name="licenses_link_focused">A • %1$s</string>
+
+    <!-- Companion Settings: Diagnostics (Debug) -->
+    <string name="diag_privileged_helper_title">特權輔助程序 (UID 0)</string>
+    <string name="diag_privileged_helper_desc">内存常駐的 Root Binder 常駐程序，負責屏幕熄滅、亮度控制与解除安裝恢复</string>
+    <string name="diag_status_connected">已连线</string>
+    <string name="diag_status_disconnected">未连线</string>
+    <string name="diag_pserver_title">PServerBinder Root 服务</string>
+    <string name="diag_pserver_desc">%1$s 韌体于 ServiceManager 中的 Root 指令执行服务</string>
+    <string name="diag_status_available">可用</string>
+    <string name="diag_status_unavailable">不可用</string>
+    <string name="diag_stock_process_title">原厂 DualScreenAssistant 处理程序</string>
+    <string name="diag_stock_process_desc">以 SIGSTOP 暫时凍結 %1$s</string>
+    <string name="diag_status_suppressed">已暫停</string>
+    <string name="diag_status_active">执行中</string>
+    <string name="diag_megingiard_title">Megingiard 主題提供者</string>
+    <string name="diag_megingiard_desc">已连线至 Megingiard 主題提供者（%1$s）</string>
+    <string name="diag_status_detected">已偵測</string>
+    <string name="diag_reconnect_title">重新连线特權橋接</string>
+    <string name="diag_reconnect_desc">重新建立 UID 0 輔助程序连线、重新授予權限并重新整理状态</string>
+    <string name="diag_action_refreshing">重新整理中…</string>
+    <string name="diag_action_reconnect">重新连线</string>
+    <string name="diag_section_device_build">设备与建置信息</string>
+    <string name="diag_topology_title">%1$s 显示器拓撲</string>
+    <string name="diag_topology_desc">上屏幕 (displayId = %1$d)：1920×1080 • 下屏幕 (displayId = %2$d)：%3$d×%4$d (%5$d dpi)</string>
+    <string name="diag_app_version_title">应用程序版本</string>
+    <string name="diag_font_credits_title">第三方字体致謝</string>
+    <string name="diag_font_credits_desc">Fusion Pixel © 2022 TakWolf (SIL OFL 1.1 — 仅限字体) • DOSIyagiBoldface © 2022 Damheo Lee (MIT License — 仅限字体)</string>
+
+    <!-- Common Gamepad and Dialog Strings (Megingiard shared/ui) -->
+    <string name="settings_close">关闭</string>
+    <string name="settings_support_app">贊助支持</string>
+    <string name="cd_drag_reorder">拖曳以重新排序</string>
+    <string name="gamepad_action_save">保存</string>
+    <string name="gamepad_action_save_and_exit">保存并離開</string>
+    <string name="gamepad_action_save_and_exit_desc">套用并保存变更</string>
+    <string name="gamepad_action_discard_and_exit">捨棄并離開</string>
+    <string name="gamepad_action_discard_and_exit_desc">还原变更并離開</string>
+    <string name="gamepad_action_discard">捨棄</string>
+    <string name="gamepad_action_confirm">确认</string>
+    <string name="gamepad_action_delete">删除</string>
+    <string name="gamepad_action_move">移動</string>
+    <string name="gamepad_action_moving">移動中</string>
+    <string name="gamepad_previous">上一个</string>
+    <string name="gamepad_next">下一个</string>
+    <string name="gamepad_toggle_on">开启</string>
+    <string name="gamepad_toggle_off">关闭</string>
+    <string name="gamepad_color_option">色彩选项 %1$d</string>
+    <string name="gamepad_color_selected">已選取</string>
+    <string name="gamepad_search_placeholder">搜尋</string>
+    <string name="gamepad_search_clear">清除搜尋</string>
+    <string name="gamepad_category_all">全部</string>
+    <string name="gamepad_slider_fine_adjustment_toast">按住 L2 进行微調</string>
+    <string name="gamepad_reorder_empty">没有可排序的项目</string>
+
+    <!-- Updates Settings (Megingiard parity) -->
+    <string name="settings_up_to_date">目前已是最新版本！</string>
+    <string name="settings_check_failed">检查失敗</string>
+    <string name="settings_auto_update_check">自动检查更新</string>
+    <string name="settings_check_for_updates">检查更新</string>
+    <string name="settings_update_available_banner">有可用更新：%1$s</string>
+    <string name="settings_update_available_banner_desc">GitHub Releases 上有新版本可供下载</string>
+    <string name="settings_update_now_btn">更新</string>
+    <string name="settings_update_available_tag">GitHub 上有 %1$s 版本可用</string>
+    <string name="settings_app_version">目前版本：%1$s</string>
+    <string name="settings_add_to_obtainium">加入 Obtainium</string>
+    <string name="help_settings_auto_update_desc">每次开启时自动检查 GitHub Releases 是否有新版本</string>
+    <string name="help_settings_add_to_obtainium_desc">开启 Obtainium 以自动追蹤并安裝 Better Dual Screen Assistant 的 GitHub 更新</string>
+    <string name="help_settings_add_to_obtainium_manager_desc">开启 Obtainium 以自动追蹤并安裝 Better Dual Screen Manager 的 GitHub 更新</string>
+    <string name="gamepad_action_checking">检查中</string>
+
+    <!-- Third-Party Plugins -->
+    <string name="settings_cat_plugins">外掛</string>
+    <string name="settings_plugins_info_title">第三方外掛 — 使用風險自負</string>
+    <string name="settings_plugins_info_desc">第三方外掛为与 BDSA 无關的外部 Android 应用程序，仅于各自沙盒中执行，絕不会取得 BDSA 的 Root 權限。请于「快速图塊 → 启用 / 停用图塊」中启用个別外掛图塊。</string>
+    <string name="settings_plugins_refresh_title">重新掃描已安裝的外掛</string>
+    <string name="settings_plugins_refresh_desc">检查已安裝的应用程序以探索新增或更新的 BDSA 快速图塊外掛</string>
+    <string name="settings_plugins_action_rescan">重新掃描</string>
+    <plurals name="settings_plugins_rescan_toast">
+        <item quantity="other">已找到 %1$d 个已安裝的外掛</item>
+    </plurals>
+    <string name="settings_plugins_empty_title">尚未安裝第三方外掛</string>
+    <string name="settings_plugins_empty_desc">相容的外掛应用程序于安裝后会自动註冊。请前往「快速图塊 → 启用 / 停用图塊」启用其图塊。</string>
+    <string name="settings_plugins_section_installed">已安裝的外掛 (%1$d)</string>
+    <string name="settings_plugins_no_description">此外掛未提供说明。</string>
+    <string name="settings_plugins_meta_by_author">作者：%1$s</string>
+    <string name="settings_plugins_meta_version">v%1$s</string>
+    <plurals name="settings_plugins_meta_tiles_count">
+        <item quantity="other">%1$d 个图塊：%2$s</item>
+    </plurals>
+    <string name="settings_plugins_meta_no_supported_tiles">%1$s 上没有支援的图塊</string>
+    <string name="settings_plugins_incompatible_title">不相容的外掛 (API v%1$d)</string>
+    <string name="settings_plugins_incompatible_desc">此外掛採用 BDSA 外掛 API v%1$d，但此版本需要 API v%2$d。请更新外掛或 BDSA。</string>
+    <string name="settings_plugins_configure_title">设置 %1$s</string>
+    <string name="settings_plugins_configure_desc">开启此外掛的设置画面</string>
+    <string name="settings_plugins_action_configure">设置</string>
+    <string name="settings_plugins_configure_failed">无法开启外掛设置</string>
+    <string name="settings_plugins_app_info_title">应用程序信息与解除安裝 (%1$s)</string>
+    <string name="settings_plugins_app_info_desc">管理 %1$s 的 Android 權限或解除安裝</string>
+    <string name="settings_plugins_action_app_info">应用程序信息</string>
+    <string name="settings_qs_third_party_header">第三方外掛 — 使用風險自負 (%1$d/%2$d)</string>
+    <string name="settings_qs_third_party_warning_title">第三方图塊 — 使用風險自負</string>
+    <string name="settings_qs_third_party_warning_desc">以下图塊由设备上已安裝的第三方应用程序提供，预设为停用且未經 BDSA 驗證。</string>
+    <string name="settings_qs_third_party_empty_title">尚未註冊第三方外掛图塊</string>
+    <string name="settings_qs_third_party_empty_desc">安裝相容的第三方外掛 APK 即可在此新增自定义图塊。</string>
+    <string name="settings_qs_third_party_tile_desc_format">%1$s • %2$s</string>
+    <string name="settings_qs_third_party_plugin_disabled_desc">%1$s — 外掛已于「设置 → 外掛」中停用</string>
+</resources>

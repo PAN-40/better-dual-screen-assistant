@@ -416,7 +416,6 @@ class ScreenOverlayManager(
                         activeTabFlow = activeTabState.asStateFlow(),
                         onSelectTab = { tab -> activeTabState.value = tab.coerceIn(0, 1) },
                         onOpenRecentsRequest = {
-                            hideAssistantOverlay()
                             overviewProxyClient.toggleRecentAppsOnBottomScreen()
                         },
                         onCleanMemoryRequest = {

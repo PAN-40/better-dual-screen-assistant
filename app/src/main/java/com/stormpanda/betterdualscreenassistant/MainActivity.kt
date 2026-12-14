@@ -5,7 +5,6 @@ import android.app.ActivityOptions
 import android.content.ClipData
 import android.content.ClipboardManager
 import android.content.ComponentName
-import com.stormpanda.betterdualscreenassistant.automation.BroadcastIntentContract
 import android.content.Context
 import android.content.Intent
 import android.graphics.Color as AndroidColor
@@ -198,7 +197,6 @@ import com.stormpanda.megingiard.ui.megingiardTypography
 import com.stormpanda.megingiard.ui.paletteFor
 import com.stormpanda.megingiard.AppLog
 import com.stormpanda.megingiard.update.AppReleaseInfo
-import com.stormpanda.megingiard.update.UpdateManager
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.launch
@@ -248,8 +246,7 @@ class MainActivity : ComponentActivity() {
                 }
             }
         )
-        UpdateManager.init(this)
-        UpdateManager.checkForUpdates(force = false)
+
         settingsBridge = SettingsBridge.create(applicationContext).also {
             it.attachClient(System.identityHashCode(this))
         }
@@ -532,10 +529,7 @@ private enum class LauncherCategory(
     GENERAL(R.string.settings_cat_general, BdsaIcons.Tune),
     QUICK_TOGGLES(R.string.settings_cat_quick_toggles, BdsaIcons.GridView),
     APPEARANCE(R.string.settings_cat_appearance, BdsaIcons.Palette),
-    PLUGINS(R.string.settings_cat_plugins, BdsaIcons.Extension),
-    UPDATES(R.string.settings_cat_updates, BdsaIcons.SystemUpdate),
-    DIAGNOSTICS(R.string.settings_cat_diagnostics, BdsaIcons.HealthAndSafety),
-    BROADCAST_INTENTS(R.string.settings_cat_broadcast_intents, BdsaIcons.Hub)
+    PLUGINS(R.string.settings_cat_plugins, BdsaIcons.Extension)
 }
 
 private enum class LauncherSubPage(
@@ -610,8 +604,6 @@ private fun BetterDualScreenSettingsScreen(bridge: SettingsBridge) {
     val tempFahrenheit = snapshot.tempFahrenheit
     val screenshotTargetMode = snapshot.screenshotTargetMode
     val screenshotCombineBoth = snapshot.screenshotCombineBoth
-    val broadcastIntentsEnabled = snapshot.broadcastIntentsEnabled
-    val broadcastIntentsToastEnabled = snapshot.broadcastIntentsToastEnabled
     val hardwareButtonShortPressEnabled = snapshot.hardwareButtonShortPressEnabled
     val hardwareButtonLongPressEnabled = snapshot.hardwareButtonLongPressEnabled
     val promotedToManager = snapshot.promotedToManager
@@ -622,13 +614,6 @@ private fun BetterDualScreenSettingsScreen(bridge: SettingsBridge) {
     val disabledQuickTiles = snapshot.disabledQuickTiles
     val registeredPlugins = snapshot.registeredPlugins
     val enabledPluginTileKeys = snapshot.enabledPluginTileKeys
-
-    val autoUpdateCheckEnabled by UpdateManager.autoUpdateCheckEnabled.collectAsStateWithLifecycle()
-    val updateAvailable by UpdateManager.updateAvailable.collectAsStateWithLifecycle()
-    val latestReleaseInfo by UpdateManager.latestReleaseInfo.collectAsStateWithLifecycle()
-    val isCheckingUpdates by UpdateManager.isChecking.collectAsStateWithLifecycle()
-    val updateCheckError by UpdateManager.checkError.collectAsStateWithLifecycle()
-    var hasTriggeredManualCheck by remember { mutableStateOf(false) }
 
     var selectedCategory by rememberSaveable { mutableStateOf(LauncherCategory.GENERAL) }
     var subPageStack by rememberSaveable { mutableStateOf<List<LauncherSubPage>>(emptyList()) }
@@ -656,7 +641,7 @@ private fun BetterDualScreenSettingsScreen(bridge: SettingsBridge) {
     val generalListState = rememberSaveable(saver = LazyListState.Saver) { LazyListState() }
     val appearanceListState = rememberSaveable(saver = LazyListState.Saver) { LazyListState() }
     val pluginsListState = rememberSaveable(saver = LazyListState.Saver) { LazyListState() }
-    val broadcastIntentsListState = rememberSaveable(saver = LazyListState.Saver) { LazyListState() }
+
     var previousListCategory by remember { mutableStateOf(selectedCategory) }
     LaunchedEffect(selectedCategory) {
         if (selectedCategory != previousListCategory) {
@@ -664,9 +649,7 @@ private fun BetterDualScreenSettingsScreen(bridge: SettingsBridge) {
             when (selectedCategory) {
                 LauncherCategory.GENERAL -> generalListState.scrollToItem(0)
                 LauncherCategory.APPEARANCE -> appearanceListState.scrollToItem(0)
-                LauncherCategory.PLUGINS -> pluginsListState.scrollToItem(0)
-                LauncherCategory.BROADCAST_INTENTS -> broadcastIntentsListState.scrollToItem(0)
-                else -> Unit
+                LauncherCategory.PLUGINS -> pluginsListState.scrollToItem(0)                else -> Unit
             }
         }
     }
@@ -717,7 +700,7 @@ private fun BetterDualScreenSettingsScreen(bridge: SettingsBridge) {
     }
 
     val categoryList = remember {
-        LauncherCategory.entries.filter { it != LauncherCategory.DIAGNOSTICS || BuildConfig.DEBUG }
+        LauncherCategory.entries
     }
     LaunchedEffect(categoryList) {
         if (selectedCategory !in categoryList) {
@@ -794,18 +777,6 @@ private fun BetterDualScreenSettingsScreen(bridge: SettingsBridge) {
                 toast = activeToast,
                 modifier = Modifier.padding(horizontal = 8.dp)
             )
-
-            Image(
-                painter = painterResource(R.drawable.support_me_on_kofi_dark),
-                contentDescription = stringResource(R.string.settings_support_app),
-                modifier = Modifier
-                    .height(28.dp)
-                    .clip(RoundedCornerShape(7.dp))
-                    .focusProperties { canFocus = false }
-                    .clickable {
-                        launchUrlOnPrimaryDisplay(context, "https://ko-fi.com/stormpanda")
-                    }
-            )
         }
 
         // Content Area
@@ -872,8 +843,6 @@ private fun BetterDualScreenSettingsScreen(bridge: SettingsBridge) {
                                                 title = stringResource(selectedCategory.titleRes),
                                                 listState = generalListState,
                                                 profile = profile,
-                                                updateAvailable = updateAvailable,
-                                                latestReleaseInfo = latestReleaseInfo,
                                                 stockDisabled = stockDisabled,
                                                 hardwareButtonShortPressEnabled = hardwareButtonShortPressEnabled,
                                                 hardwareButtonLongPressEnabled = hardwareButtonLongPressEnabled,
@@ -889,7 +858,6 @@ private fun BetterDualScreenSettingsScreen(bridge: SettingsBridge) {
                                                 tempFahrenheit = tempFahrenheit,
                                                 screenshotTargetMode = screenshotTargetMode,
                                                 screenshotCombineBoth = screenshotCombineBoth,
-                                                promotedToManager = promotedToManager,
                                                 onToggleReplaceStock = { replaceStock ->
                                                     stockDisabled = replaceStock
                                                     scope.launch(Dispatchers.IO) {
@@ -938,21 +906,6 @@ private fun BetterDualScreenSettingsScreen(bridge: SettingsBridge) {
                                                 },
                                                 onToggleScreenshotCombineBoth = { combine ->
                                                     bridge.setScreenshotCombineBoth(combine)
-                                                },
-                                                onTogglePromotedToManager = { promoted ->
-                                                    bridge.setPromotedToManager(promoted)
-                                                    DialogToastManager.show(
-                                                        context.getString(
-                                                            if (promoted) {
-                                                                R.string.settings_toast_promoted
-                                                            } else {
-                                                                R.string.settings_toast_demoted
-                                                            }
-                                                        )
-                                                    )
-                                                },
-                                                onOpenLicenses = {
-                                                    subPageStack = listOf(LauncherSubPage.LICENSES_OVERVIEW)
                                                 }
                                             )
                                         }
@@ -1051,69 +1004,6 @@ private fun BetterDualScreenSettingsScreen(bridge: SettingsBridge) {
                                             )
                                         }
 
-                                        LauncherCategory.UPDATES -> {
-                                            GamepadDeck(title = stringResource(selectedCategory.titleRes)) {
-                                                UpdatesSettingsTabContent(
-                                                    autoUpdateCheckEnabled = autoUpdateCheckEnabled,
-                                                    updateAvailable = updateAvailable,
-                                                    latestReleaseInfo = latestReleaseInfo,
-                                                    isCheckingUpdates = isCheckingUpdates,
-                                                    updateCheckError = updateCheckError,
-                                                    hasTriggeredManualCheck = hasTriggeredManualCheck,
-                                                    promotedToManager = promotedToManager,
-                                                    onTriggerManualCheck = {
-                                                        hasTriggeredManualCheck = true
-                                                        UpdateManager.checkForUpdates(
-                                                            force = true,
-                                                            currentVersion = BuildConfig.VERSION_NAME
-                                                        )
-                                                    }
-                                                )
-                                            }
-                                        }
-
-                                        LauncherCategory.DIAGNOSTICS -> {
-                                            GamepadDeck(title = stringResource(selectedCategory.titleRes)) {
-                                                if (BuildConfig.DEBUG) {
-                                                    DiagnosticsSettingsTabContent(
-                                                        profile = profile,
-                                                        helperConnected = helperConnected,
-                                                        pServerAvailable = pServerAvailable,
-                                                        stockDisabled = stockDisabled,
-                                                        isMegingiardAvailable = isMegingiardAvailable,
-                                                        syncedMegingiardOption = syncedMegingiardOption,
-                                                        isRefreshing = isRefreshingStatus,
-                                                        onReconnectAndRefresh = {
-                                                            if (isRefreshingStatus) return@DiagnosticsSettingsTabContent
-                                                            isRefreshingStatus = true
-                                                            scope.launch(Dispatchers.IO) {
-                                                                bridge.reconnectAndRefresh()
-                                                                refreshStatus()
-                                                                withContext(Dispatchers.Main) {
-                                                                    isRefreshingStatus = false
-                                                                }
-                                                            }
-                                                        }
-                                                    )
-                                                }
-                                            }
-                                        }
-
-                                        LauncherCategory.BROADCAST_INTENTS -> {
-                                            BroadcastIntentsSettingsTabContent(
-                                                title = stringResource(selectedCategory.titleRes),
-                                                listState = broadcastIntentsListState,
-                                                profile = profile,
-                                                broadcastIntentsEnabled = broadcastIntentsEnabled,
-                                                broadcastIntentsToastEnabled = broadcastIntentsToastEnabled,
-                                                onToggleBroadcastIntentsEnabled = {
-                                                    bridge.setBroadcastIntentsEnabled(it)
-                                                },
-                                                onToggleBroadcastIntentsToastEnabled = {
-                                                    bridge.setBroadcastIntentsToastEnabled(it)
-                                                }
-                                            )
-                                        }
                                     }
                                 }
 
@@ -1230,8 +1120,6 @@ private fun GeneralSettingsTabContent(
     title: String,
     listState: LazyListState,
     profile: DeviceProfile,
-    updateAvailable: Boolean,
-    latestReleaseInfo: AppReleaseInfo?,
     stockDisabled: Boolean,
     hardwareButtonShortPressEnabled: Boolean,
     hardwareButtonLongPressEnabled: Boolean,
@@ -1247,7 +1135,6 @@ private fun GeneralSettingsTabContent(
     tempFahrenheit: Boolean,
     screenshotTargetMode: Int,
     screenshotCombineBoth: Boolean,
-    promotedToManager: Boolean,
     onToggleReplaceStock: (Boolean) -> Unit,
     onToggleHardwareButtonShortPress: (Boolean) -> Unit,
     onToggleHardwareButtonLongPress: (Boolean) -> Unit,
@@ -1262,30 +1149,12 @@ private fun GeneralSettingsTabContent(
     onSetCpuFreqScalingMode: (Boolean) -> Unit,
     onSetTempFahrenheit: (Boolean) -> Unit,
     onSetScreenshotTargetMode: (Int) -> Unit,
-    onToggleScreenshotCombineBoth: (Boolean) -> Unit,
-    onTogglePromotedToManager: (Boolean) -> Unit,
-    onOpenLicenses: () -> Unit = {}
+    onToggleScreenshotCombineBoth: (Boolean) -> Unit
 ) {
     val context = LocalContext.current
-    val appDisplayName = stringResource(
-        if (promotedToManager) R.string.app_name_manager else R.string.app_name
-    )
+    val appDisplayName = stringResource(R.string.app_name)
 
     GamepadLazyDeck(title = title, listState = listState) {
-        if (updateAvailable && latestReleaseInfo != null) {
-            item(key = "update_available_banner") {
-                GamepadActionCard(
-                    title = stringResource(R.string.settings_update_available_banner, latestReleaseInfo.tagName),
-                    description = stringResource(R.string.settings_update_available_banner_desc),
-                    icon = BdsaIcons.SystemUpdate,
-                    onClick = {
-                        launchUrlOnPrimaryDisplay(context, latestReleaseInfo.htmlUrl)
-                    },
-                    modifier = Modifier.firstDeckItem()
-                )
-            }
-        }
-
         item(key = "replace_stock") {
             GamepadToggleCard(
                 title = stringResource(R.string.settings_replace_stock_title),
@@ -1297,7 +1166,7 @@ private fun GeneralSettingsTabContent(
                 checked = stockDisabled,
                 icon = BdsaIcons.Layers,
                 onCheckedChange = onToggleReplaceStock,
-                modifier = Modifier.firstDeckItem(isFirst = !updateAvailable || latestReleaseInfo == null)
+                modifier = Modifier.firstDeckItem()
             )
         }
 
@@ -1430,16 +1299,6 @@ private fun GeneralSettingsTabContent(
             )
         }
 
-        item(key = "show_edit_button") {
-            GamepadToggleCard(
-                title = stringResource(R.string.settings_show_edit_button_title),
-                description = stringResource(R.string.settings_show_edit_button_desc),
-                checked = showEditButton,
-                icon = Icons.Rounded.Edit,
-                onCheckedChange = onToggleShowEditButton
-            )
-        }
-
         item(key = "show_tasks_button") {
             GamepadToggleCard(
                 title = stringResource(R.string.settings_show_tasks_button_title),
@@ -1453,13 +1312,7 @@ private fun GeneralSettingsTabContent(
         item(key = "remember_last_tab") {
             GamepadToggleCard(
                 title = stringResource(R.string.settings_remember_last_tab_title),
-                description = stringResource(
-                    if (promotedToManager) {
-                        R.string.settings_remember_last_tab_desc_manager
-                    } else {
-                        R.string.settings_remember_last_tab_desc_assistant
-                    }
-                ),
+                description = stringResource(R.string.settings_remember_last_tab_desc_assistant),
                 checked = rememberLastTab,
                 icon = BdsaIcons.Tab,
                 onCheckedChange = onToggleRememberLastTab
@@ -1469,13 +1322,7 @@ private fun GeneralSettingsTabContent(
         item(key = "remember_last_qs_page") {
             GamepadToggleCard(
                 title = stringResource(R.string.settings_remember_last_qs_page_title),
-                description = stringResource(
-                    if (promotedToManager) {
-                        R.string.settings_remember_last_qs_page_desc_manager
-                    } else {
-                        R.string.settings_remember_last_qs_page_desc_assistant
-                    }
-                ),
+                description = stringResource(R.string.settings_remember_last_qs_page_desc_assistant),
                 checked = rememberLastQuickTogglePage,
                 icon = BdsaIcons.GridView,
                 onCheckedChange = onToggleRememberLastQuickTogglePage
@@ -1511,33 +1358,6 @@ private fun GeneralSettingsTabContent(
                 checked = showCloseBottomScreenTip,
                 icon = BdsaIcons.NotificationsActive,
                 onCheckedChange = onToggleCloseBottomScreenTip
-            )
-        }
-
-        item(key = "promote_manager") {
-            GamepadToggleCard(
-                title = stringResource(R.string.settings_promote_manager_title),
-                description = stringResource(
-                    if (promotedToManager) {
-                        R.string.settings_promote_manager_desc_promoted
-                    } else {
-                        R.string.settings_promote_manager_desc_unpromoted
-                    }
-                ),
-                checked = promotedToManager,
-                icon = BdsaIcons.WorkspacePremium,
-                onCheckedChange = onTogglePromotedToManager
-            )
-        }
-
-        item(key = "licenses_and_notices") {
-            GamepadActionCard(
-                title = stringResource(R.string.settings_licenses_title),
-                description = stringResource(R.string.settings_licenses_desc),
-                icon = BdsaIcons.Gavel,
-                actionText = stringResource(R.string.settings_action_view),
-                itemKey = "licenses_and_notices",
-                onClick = onOpenLicenses
             )
         }
     }
@@ -3156,93 +2976,6 @@ private fun CustomAccentSubPageContent(
     )
 }
 
-@Composable
-private fun UpdatesSettingsTabContent(
-    autoUpdateCheckEnabled: Boolean,
-    updateAvailable: Boolean,
-    latestReleaseInfo: AppReleaseInfo?,
-    isCheckingUpdates: Boolean,
-    updateCheckError: String?,
-    hasTriggeredManualCheck: Boolean,
-    promotedToManager: Boolean,
-    onTriggerManualCheck: () -> Unit
-) {
-    val context = LocalContext.current
-
-    // 1. Automatic Update Check Toggle
-    GamepadToggleCard(
-        title = stringResource(R.string.settings_auto_update_check),
-        description = stringResource(R.string.help_settings_auto_update_desc),
-        checked = autoUpdateCheckEnabled,
-        icon = BdsaIcons.Update,
-        onCheckedChange = { UpdateManager.setAutoUpdateCheckEnabled(it) },
-        modifier = Modifier.firstDeckItem()
-    )
-
-    // 2. Manual Check for Updates Button
-    val releaseUrl =
-        latestReleaseInfo?.htmlUrl?.takeIf { it.isNotBlank() }
-            ?: UpdateManager.BDSA_GITHUB_RELEASES_FALLBACK_URL
-
-    val checkActionText =
-        when {
-            isCheckingUpdates -> stringResource(R.string.gamepad_action_checking)
-            updateAvailable -> stringResource(R.string.settings_update_now_btn)
-            !hasTriggeredManualCheck -> null
-            updateCheckError != null -> stringResource(R.string.settings_check_failed)
-            else -> stringResource(R.string.settings_up_to_date)
-        }
-
-    GamepadActionCard(
-        title = stringResource(R.string.settings_check_for_updates),
-        description =
-            if (updateAvailable) {
-                stringResource(R.string.settings_update_available_tag, latestReleaseInfo?.tagName ?: "")
-            } else {
-                stringResource(R.string.settings_app_version, BuildConfig.VERSION_NAME)
-            },
-        icon = Icons.Rounded.Refresh,
-        actionLeadingContent =
-            if (checkActionText != null) {
-                {
-                    GamepadPill(
-                        text = checkActionText,
-                        isHighlighted = isCheckingUpdates,
-                        isAccent = updateAvailable && !isCheckingUpdates,
-                        isDestructive = !isCheckingUpdates && !updateAvailable && updateCheckError != null
-                    )
-                }
-            } else {
-                null
-            },
-        onClick = {
-            when {
-                isCheckingUpdates -> return@GamepadActionCard
-                updateAvailable -> launchUrlOnPrimaryDisplay(context, releaseUrl)
-                else -> onTriggerManualCheck()
-            }
-        }
-    )
-
-    // 3. Add to Obtainium Button
-    GamepadActionCard(
-        title = stringResource(R.string.settings_add_to_obtainium),
-        description = stringResource(
-            if (promotedToManager) {
-                R.string.help_settings_add_to_obtainium_manager_desc
-            } else {
-                R.string.help_settings_add_to_obtainium_desc
-            }
-        ),
-        icon = BdsaIcons.Download,
-        onClick = {
-            if (!launchUrlOnPrimaryDisplay(context, "obtainium://add/${UpdateManager.BDSA_OBTAINIUM_REPO_URL}")) {
-                AppLog.w("MainActivity", "Obtainium deep link failed, falling back to browser")
-                launchUrlOnPrimaryDisplay(context, UpdateManager.BDSA_OBTAINIUM_FALLBACK_URL)
-            }
-        }
-    )
-}
 
 @Composable
 private fun LicensesOverviewSubPageContent(
@@ -3703,355 +3436,5 @@ private fun ColumnScope.LicenseDetailSubPageContent(subPage: LauncherSubPage) {
     }
 }
 
-@Composable
-private fun DiagnosticsSettingsTabContent(
-    profile: DeviceProfile,
-    helperConnected: Boolean,
-    pServerAvailable: Boolean,
-    stockDisabled: Boolean,
-    isMegingiardAvailable: Boolean,
-    syncedMegingiardOption: AppThemeOption,
-    isRefreshing: Boolean,
-    onReconnectAndRefresh: () -> Unit
-) {
-    GamepadActionCard(
-        title = stringResource(R.string.diag_privileged_helper_title),
-        description = stringResource(R.string.diag_privileged_helper_desc),
-        icon = BdsaIcons.Security,
-        trailingContent = {
-            GamepadPill(
-                text = stringResource(
-                    if (helperConnected) R.string.diag_status_connected else R.string.diag_status_disconnected
-                ),
-                isAccent = helperConnected
-            )
-        },
-        onClick = onReconnectAndRefresh,
-        modifier = Modifier.firstDeckItem()
-    )
 
-    GamepadActionCard(
-        title = stringResource(R.string.diag_pserver_title),
-        description = stringResource(R.string.diag_pserver_desc, profile.displayName),
-        icon = BdsaIcons.DeveloperBoard,
-        trailingContent = {
-            GamepadPill(
-                text = stringResource(
-                    if (pServerAvailable) R.string.diag_status_available else R.string.diag_status_unavailable
-                ),
-                isAccent = pServerAvailable
-            )
-        },
-        onClick = onReconnectAndRefresh
-    )
 
-    GamepadActionCard(
-        title = stringResource(R.string.diag_stock_process_title),
-        description = stringResource(R.string.diag_stock_process_desc, profile.stockAssistantPackage),
-        icon = BdsaIcons.Layers,
-        trailingContent = {
-            GamepadPill(
-                text = stringResource(
-                    if (stockDisabled) R.string.diag_status_suppressed else R.string.diag_status_active
-                ),
-                isAccent = stockDisabled
-            )
-        },
-        onClick = onReconnectAndRefresh
-    )
-
-    if (isMegingiardAvailable) {
-        GamepadActionCard(
-            title = stringResource(R.string.diag_megingiard_title),
-            description = stringResource(
-                R.string.diag_megingiard_desc,
-                stringResource(syncedMegingiardOption.displayNameRes)
-            ),
-            icon = BdsaIcons.Hub,
-            trailingContent = {
-                GamepadPill(
-                    text = stringResource(R.string.diag_status_detected),
-                    isAccent = true
-                )
-            },
-            onClick = onReconnectAndRefresh
-        )
-    }
-
-    GamepadActionCard(
-        title = stringResource(R.string.diag_reconnect_title),
-        description = stringResource(R.string.diag_reconnect_desc),
-        icon = Icons.Rounded.Refresh,
-        actionText = stringResource(
-            if (isRefreshing) R.string.diag_action_refreshing else R.string.diag_action_reconnect
-        ),
-        enabled = !isRefreshing,
-        onClick = onReconnectAndRefresh
-    )
-
-    GamepadSectionHeader(text = stringResource(R.string.diag_section_device_build))
-
-    GamepadInfoBox(
-        text = stringResource(R.string.diag_topology_title, profile.displayName),
-        description = stringResource(
-            R.string.diag_topology_desc,
-            profile.topDisplayId,
-            profile.bottomDisplayId,
-            profile.bottomFallbackWidth,
-            profile.bottomFallbackHeight,
-            profile.bottomFallbackDensityDpi
-        )
-    )
-
-    GamepadActionCard(
-        title = stringResource(R.string.diag_app_version_title),
-        description = BuildConfig.APPLICATION_ID,
-        icon = Icons.Rounded.Info,
-        trailingContent = {
-            GamepadPill(
-                text = "v${BuildConfig.VERSION_NAME} (${BuildConfig.VERSION_CODE})",
-                isAccent = false
-            )
-        },
-        onClick = {}
-    )
-
-    GamepadInfoBox(
-        text = stringResource(R.string.diag_font_credits_title),
-        description = stringResource(R.string.diag_font_credits_desc)
-    )
-}
-
-@Composable
-private fun BroadcastIntentsSettingsTabContent(
-    title: String,
-    listState: LazyListState,
-    profile: DeviceProfile,
-    broadcastIntentsEnabled: Boolean,
-    broadcastIntentsToastEnabled: Boolean,
-    onToggleBroadcastIntentsEnabled: (Boolean) -> Unit,
-    onToggleBroadcastIntentsToastEnabled: (Boolean) -> Unit
-) {
-    val context = LocalContext.current
-    val copyLabel = stringResource(R.string.settings_broadcast_action_copy)
-    val standardControllerLabel = profile.standardControllerLabel(context)
-
-    GamepadLazyDeck(title = title, listState = listState) {
-        item(key = "broadcast_info") {
-            GamepadInfoBox(
-                text = stringResource(R.string.settings_broadcast_info_title),
-                description = stringResource(R.string.settings_broadcast_info_desc),
-                icon = BdsaIcons.Security
-            )
-        }
-
-        item(key = "broadcast_master_toggle") {
-            GamepadToggleCard(
-                title = stringResource(R.string.settings_broadcast_enable_title),
-                description = stringResource(R.string.settings_broadcast_enable_desc),
-                checked = broadcastIntentsEnabled,
-                icon = BdsaIcons.Hub,
-                itemKey = "broadcast_master_toggle",
-                onCheckedChange = onToggleBroadcastIntentsEnabled,
-                modifier = Modifier.firstDeckItem()
-            )
-        }
-
-        item(key = "broadcast_toast_toggle") {
-            GamepadToggleCard(
-                title = stringResource(R.string.settings_broadcast_toast_title),
-                description = stringResource(R.string.settings_broadcast_toast_desc),
-                checked = broadcastIntentsToastEnabled,
-                icon = BdsaIcons.NotificationsActive,
-                enabled = broadcastIntentsEnabled,
-                itemKey = "broadcast_toast_toggle",
-                onCheckedChange = onToggleBroadcastIntentsToastEnabled
-            )
-        }
-
-        // 1. Capture & Recording
-        item(key = "broadcast_section_capture") {
-            GamepadSectionHeader(
-                text = stringResource(R.string.settings_broadcast_section_capture)
-            )
-        }
-
-        item(key = "broadcast_action_screenshot") {
-            GamepadActionCard(
-                title = stringResource(R.string.settings_broadcast_item_screenshot_title),
-                description = stringResource(
-                    R.string.settings_broadcast_item_screenshot_desc,
-                    BroadcastIntentContract.ACTION_SCREENSHOT
-                ),
-                icon = BdsaIcons.Screenshot,
-                actionText = copyLabel,
-                alwaysShowFullDescription = true,
-                itemKey = "broadcast_action_screenshot",
-                onClick = {
-                    copyBroadcastActionToClipboard(context, BroadcastIntentContract.ACTION_SCREENSHOT)
-                }
-            )
-        }
-
-        item(key = "broadcast_action_screen_record") {
-            GamepadActionCard(
-                title = stringResource(R.string.settings_broadcast_item_screen_record_title),
-                description = stringResource(
-                    R.string.settings_broadcast_item_screen_record_desc,
-                    BroadcastIntentContract.ACTION_SCREEN_RECORD
-                ),
-                icon = BdsaIcons.Layers,
-                actionText = copyLabel,
-                alwaysShowFullDescription = true,
-                itemKey = "broadcast_action_screen_record",
-                onClick = {
-                    copyBroadcastActionToClipboard(context, BroadcastIntentContract.ACTION_SCREEN_RECORD)
-                }
-            )
-        }
-
-        // 2. Dual-Screen Display & Focus
-        item(key = "broadcast_section_display") {
-            GamepadSectionHeader(
-                text = stringResource(R.string.settings_broadcast_section_display)
-            )
-        }
-
-        item(key = "broadcast_action_display_mode") {
-            GamepadActionCard(
-                title = stringResource(R.string.settings_broadcast_item_display_mode_title),
-                description = stringResource(
-                    R.string.settings_broadcast_item_display_mode_desc,
-                    BroadcastIntentContract.ACTION_DISPLAY_MODE
-                ),
-                icon = BdsaIcons.ViewCarousel,
-                actionText = copyLabel,
-                alwaysShowFullDescription = true,
-                itemKey = "broadcast_action_display_mode",
-                onClick = {
-                    copyBroadcastActionToClipboard(context, BroadcastIntentContract.ACTION_DISPLAY_MODE)
-                }
-            )
-        }
-
-        item(key = "broadcast_action_swap_screens") {
-            GamepadActionCard(
-                title = stringResource(R.string.settings_broadcast_item_swap_screens_title),
-                description = stringResource(
-                    R.string.settings_broadcast_item_swap_screens_desc,
-                    BroadcastIntentContract.ACTION_SWAP_SCREENS
-                ),
-                icon = BdsaIcons.Sync,
-                actionText = copyLabel,
-                alwaysShowFullDescription = true,
-                itemKey = "broadcast_action_swap_screens",
-                onClick = {
-                    copyBroadcastActionToClipboard(context, BroadcastIntentContract.ACTION_SWAP_SCREENS)
-                }
-            )
-        }
-
-        item(key = "broadcast_action_overlay") {
-            GamepadActionCard(
-                title = stringResource(R.string.settings_broadcast_item_overlay_title),
-                description = stringResource(
-                    R.string.settings_broadcast_item_overlay_desc,
-                    BroadcastIntentContract.ACTION_OVERLAY
-                ),
-                icon = BdsaIcons.Tab,
-                actionText = copyLabel,
-                alwaysShowFullDescription = true,
-                itemKey = "broadcast_action_overlay",
-                onClick = {
-                    copyBroadcastActionToClipboard(context, BroadcastIntentContract.ACTION_OVERLAY)
-                }
-            )
-        }
-
-        item(key = "broadcast_action_brightness") {
-            GamepadActionCard(
-                title = stringResource(R.string.settings_broadcast_item_brightness_title),
-                description = stringResource(
-                    R.string.settings_broadcast_item_brightness_desc,
-                    BroadcastIntentContract.ACTION_BRIGHTNESS
-                ),
-                icon = BdsaIcons.Opacity,
-                actionText = copyLabel,
-                alwaysShowFullDescription = true,
-                itemKey = "broadcast_action_brightness",
-                onClick = {
-                    copyBroadcastActionToClipboard(context, BroadcastIntentContract.ACTION_BRIGHTNESS)
-                }
-            )
-        }
-
-        // 3. Handheld Hardware & Gaming Controls
-        item(key = "broadcast_section_hardware") {
-            GamepadSectionHeader(
-                text = stringResource(R.string.settings_broadcast_section_hardware)
-            )
-        }
-
-        item(key = "broadcast_action_controller_style") {
-            GamepadActionCard(
-                title = stringResource(R.string.settings_broadcast_item_controller_style_title),
-                description = stringResource(
-                    R.string.settings_broadcast_item_controller_style_desc,
-                    BroadcastIntentContract.ACTION_CONTROLLER_STYLE,
-                    standardControllerLabel
-                ),
-                icon = BdsaIcons.DeveloperBoard,
-                actionText = copyLabel,
-                alwaysShowFullDescription = true,
-                itemKey = "broadcast_action_controller_style",
-                onClick = {
-                    copyBroadcastActionToClipboard(context, BroadcastIntentContract.ACTION_CONTROLLER_STYLE)
-                }
-            )
-        }
-
-        item(key = "broadcast_action_trigger_mode") {
-            GamepadActionCard(
-                title = stringResource(R.string.settings_broadcast_item_trigger_mode_title),
-                description = stringResource(
-                    R.string.settings_broadcast_item_trigger_mode_desc,
-                    BroadcastIntentContract.ACTION_TRIGGER_MODE
-                ),
-                icon = BdsaIcons.Speed,
-                actionText = copyLabel,
-                alwaysShowFullDescription = true,
-                itemKey = "broadcast_action_trigger_mode",
-                onClick = {
-                    copyBroadcastActionToClipboard(context, BroadcastIntentContract.ACTION_TRIGGER_MODE)
-                }
-            )
-        }
-
-        item(key = "broadcast_action_mouse_mode") {
-            GamepadActionCard(
-                title = stringResource(R.string.settings_broadcast_item_mouse_mode_title),
-                description = stringResource(
-                    R.string.settings_broadcast_item_mouse_mode_desc,
-                    BroadcastIntentContract.ACTION_MOUSE_MODE
-                ),
-                icon = BdsaIcons.Tune,
-                actionText = copyLabel,
-                alwaysShowFullDescription = true,
-                itemKey = "broadcast_action_mouse_mode",
-                onClick = {
-                    copyBroadcastActionToClipboard(context, BroadcastIntentContract.ACTION_MOUSE_MODE)
-                }
-            )
-        }
-    }
-}
-
-private fun copyBroadcastActionToClipboard(context: Context, action: String) {
-    try {
-        val clipboard = context.getSystemService(ClipboardManager::class.java)
-        clipboard?.setPrimaryClip(ClipData.newPlainText("BDSA Broadcast Action", action))
-        DialogToastManager.show(context.getString(R.string.settings_broadcast_copied_toast, action))
-    } catch (t: Throwable) {
-        Log.w("MainActivity", "Failed to copy broadcast action $action", t)
-    }
-}
