@@ -1,4 +1,5 @@
-# Better Dual Screen Assistant（Retroid Pocket Duo 简体中文分支）
+# Better Dual Screen Assistant
+# （Retroid Pocket Duo 简体中文分支）
 
 本项目是 [stormpanda/better-dual-screen-assistant](https://github.com/stormpanda/better-dual-screen-assistant) 的个人分支，**仅针对 Retroid Pocket Duo**（Android 16，上屏 1920×1080，下屏 1280×960）适配和使用，用于替代内置的 `com.retroidpocket.dualscreen.assistant`。
 
